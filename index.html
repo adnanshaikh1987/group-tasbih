@@ -15,22 +15,21 @@
   .stat-val { font-size: 1.15rem; font-weight: 800; color: #14532d; line-height: 1.2; }
   .stat-lbl { font-size: 0.65rem; font-weight: 700; color: #166534; text-transform: uppercase; letter-spacing: 0.02em; margin-top: 2px; }
   .tabs { display: flex; gap: 6px; background: #eef2f0; padding: 4px; border-radius: 10px; margin-bottom: 16px; }
-  .tab { flex: 1; padding: 9px; border: none; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; background: transparent; color: #4b5563; touch-action: manipulation; }
+  .tab { flex: 1; padding: 9px; border: none; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; background: transparent; color: #4b5563; }
   .tab.active { background: #15803d; color: #ffffff; }
   .dhikr { font-size: 1.35rem; font-weight: 700; margin-bottom: 12px; color: #14532d; }
-  .tap-btn { width: 170px; height: 170px; border-radius: 50%; border: none; background: #15803d; color: #fff; font-size: 2.7rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 0 #14532d; margin: 4px auto 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; user-select: none; touch-action: manipulation; }
+  .tap-btn { width: 170px; height: 170px; border-radius: 50%; border: none; background: #15803d; color: #fff; font-size: 2.7rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 0 #14532d; margin: 4px auto 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; user-select: none; }
   .tap-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #14532d; }
-  .tap-sub { font-size: 0.78rem; font-weight: 500; opacity: 0.9; margin-top: 4px; pointer-events: none; }
-  #countNum { pointer-events: none; }
+  .tap-sub { font-size: 0.78rem; font-weight: 500; opacity: 0.9; margin-top: 4px; }
   .quick-row { display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; }
-  .btn-quick { padding: 8px 18px; border: 1px solid #bbf7d0; border-radius: 999px; background: #f0fdf4; color: #166534; font-weight: 600; font-size: 0.9rem; cursor: pointer; touch-action: manipulation; }
+  .btn-quick { padding: 8px 18px; border: 1px solid #bbf7d0; border-radius: 999px; background: #f0fdf4; color: #166534; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
   .row { display: flex; gap: 8px; margin-bottom: 12px; }
   input, select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; background: #fff; }
-  .btn { flex: 1; padding: 11px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.92rem; touch-action: manipulation; }
+  .btn { flex: 1; padding: 11px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.92rem; }
   .btn-reset { background: #fee2e2; color: #991b1b; }
   .btn-send { background: #0f766e; color: #ffffff; }
   .para-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
-  .para-item { padding: 9px 4px; border: 1px solid #d1d5db; border-radius: 8px; background: #f9fafb; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: #1f2937; touch-action: manipulation; }
+  .para-item { padding: 9px 4px; border: 1px solid #d1d5db; border-radius: 8px; background: #f9fafb; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: #1f2937; }
   .para-item.selected { background: #15803d; color: #ffffff; border-color: #15803d; }
   .note { font-size: 0.8rem; color: #6b7280; line-height: 1.4; margin-top: 8px; }
 </style>
@@ -47,26 +46,26 @@
     </div>
 
     <div class="tabs">
-      <button class="tab active" id="tabTasbih" type="button">Tasbih & Yasin</button>
-      <button class="tab" id="tabQuran" type="button">Quran Para (1–30)</button>
+      <button class="tab active" id="tabTasbih" type="button" onclick="switchTab('tasbih')">Tasbih & Yasin</button>
+      <button class="tab" id="tabQuran" type="button" onclick="switchTab('quran')">Quran Para (1–30)</button>
     </div>
 
     <div class="row">
-      <input type="text" id="nameInput" placeholder="Enter your name" />
+      <input type="text" id="nameInput" placeholder="Enter your name" oninput="saveName()" />
     </div>
 
     <div id="tasbihSection">
       <div class="dhikr" id="dhikrTitle">Astaghfirullah</div>
-      <button class="tap-btn" id="countBtn" type="button">
+      <button class="tap-btn" type="button" onclick="addCount(1)">
         <span id="countNum">0</span>
         <span class="tap-sub">TAP TO COUNT</span>
       </button>
       <div class="quick-row">
-        <button class="btn-quick" id="add33Btn" type="button">+33</button>
-        <button class="btn-quick" id="add100Btn" type="button">+100</button>
+        <button class="btn-quick" type="button" onclick="addCount(33)">+33</button>
+        <button class="btn-quick" type="button" onclick="addCount(100)">+100</button>
       </div>
       <div class="row">
-        <select id="dhikrSelect">
+        <select id="dhikrSelect" onchange="changeDhikr()">
           <option value="Astaghfirullah">Astaghfirullah</option>
           <option value="Darood Sharif">Darood Sharif</option>
           <option value="Kalma">Kalma</option>
@@ -75,11 +74,11 @@
         </select>
       </div>
       <div class="row" id="customDhikrRow" style="display: none;">
-        <input type="text" id="customDhikrInput" placeholder="Type custom dhikr name" />
+        <input type="text" id="customDhikrInput" placeholder="Type custom dhikr name" oninput="updateTitle()" />
       </div>
       <div class="row">
-        <button class="btn btn-reset" id="resetBtn" type="button">Reset</button>
-        <button class="btn btn-send" id="sendTasbihBtn" type="button">Send Count</button>
+        <button class="btn btn-reset" type="button" onclick="resetCount()">Reset</button>
+        <button class="btn btn-send" type="button" onclick="sendTasbih()">Send Count</button>
       </div>
     </div>
 
@@ -93,7 +92,7 @@
         </select>
       </div>
       <div class="row">
-        <button class="btn btn-send" id="sendParaBtn" type="button">Submit Para to Google Form</button>
+        <button class="btn btn-send" type="button" onclick="sendPara()">Submit Para to Google Form</button>
       </div>
     </div>
 
@@ -103,104 +102,105 @@
   </div>
 
 <script>
-  const PREFILLED_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf4usj__x-m54LZP97zL0yZAx9vQWIK8EGJwfV40t6NXi2mqw/viewform?usp=pp_url&entry.1581211537=TESTNAME&entry.1385893339=TESTDHIKR&entry.839112775=999&entry.1482412113=TESTSTATUS";
-  const PUBLISHED_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRtZ0MCg93ZIoZG46ouUeV7LxyjZxTXAVZNjOKYlkegDllqTVfP3WdUB13lk0oZ7wd9OtrSlTjB84K8/pub?output=csv";
+  var count = 0;
+  var selectedPara = "";
 
-  let count = 0;
-  let selectedPara = null;
+  function addCount(n) {
+    count = count + n;
+    document.getElementById("countNum").innerText = count;
+  }
 
-  const nameInput = document.getElementById("nameInput");
-  const statusMsg = document.getElementById("statusMsg");
-  const tabTasbih = document.getElementById("tabTasbih");
-  const tabQuran = document.getElementById("tabQuran");
-  const tasbihSection = document.getElementById("tasbihSection");
-  const quranSection = document.getElementById("quranSection");
-  const countNum = document.getElementById("countNum");
-  const dhikrTitle = document.getElementById("dhikrTitle");
-  const dhikrSelect = document.getElementById("dhikrSelect");
-  const customDhikrRow = document.getElementById("customDhikrRow");
-  const customDhikrInput = document.getElementById("customDhikrInput");
+  function resetCount() {
+    count = 0;
+    document.getElementById("countNum").innerText = 0;
+    document.getElementById("statusMsg").innerText = "Counter reset to 0.";
+  }
+
+  function changeDhikr() {
+    var val = document.getElementById("dhikrSelect").value;
+    document.getElementById("customDhikrRow").style.display = (val === "Custom") ? "flex" : "none";
+    updateTitle();
+  }
 
   function getSelectedDhikr() {
-    return dhikrSelect.value === "Custom" ? (customDhikrInput.value.trim() || "Custom Dhikr") : dhikrSelect.value;
+    var val = document.getElementById("dhikrSelect").value;
+    if (val === "Custom") {
+      return document.getElementById("customDhikrInput").value.trim() || "Custom Dhikr";
+    }
+    return val;
   }
 
-  function updateTasbihUI() {
-    dhikrTitle.textContent = getSelectedDhikr();
-    countNum.textContent = count;
+  function updateTitle() {
+    document.getElementById("dhikrTitle").innerText = getSelectedDhikr();
   }
 
-  document.getElementById("countBtn").addEventListener("click", function () {
-    count += 1;
-    updateTasbihUI();
-  });
+  function switchTab(tab) {
+    if (tab === "tasbih") {
+      document.getElementById("tabTasbih").className = "tab active";
+      document.getElementById("tabQuran").className = "tab";
+      document.getElementById("tasbihSection").style.display = "block";
+      document.getElementById("quranSection").style.display = "none";
+    } else {
+      document.getElementById("tabQuran").className = "tab active";
+      document.getElementById("tabTasbih").className = "tab";
+      document.getElementById("quranSection").style.display = "block";
+      document.getElementById("tasbihSection").style.display = "none";
+    }
+  }
 
-  document.getElementById("add33Btn").addEventListener("click", function () {
-    count += 33;
-    updateTasbihUI();
-  });
-
-  document.getElementById("add100Btn").addEventListener("click", function () {
-    count += 100;
-    updateTasbihUI();
-  });
-
-  document.getElementById("resetBtn").addEventListener("click", function () {
-    count = 0;
-    updateTasbihUI();
-    statusMsg.textContent = "Counter reset to 0.";
-  });
-
-  dhikrSelect.addEventListener("change", function () {
-    customDhikrRow.style.display = dhikrSelect.value === "Custom" ? "flex" : "none";
-    updateTasbihUI();
-  });
-
-  customDhikrInput.addEventListener("input", updateTasbihUI);
-
-  tabTasbih.addEventListener("click", function () {
-    tabTasbih.classList.add("active");
-    tabQuran.classList.remove("active");
-    tasbihSection.style.display = "block";
-    quranSection.style.display = "none";
-  });
-
-  tabQuran.addEventListener("click", function () {
-    tabQuran.classList.add("active");
-    tabTasbih.classList.remove("active");
-    quranSection.style.display = "block";
-    tasbihSection.style.display = "none";
-  });
+  function saveName() {
+    try { localStorage.setItem("tasbihUserName", document.getElementById("nameInput").value); } catch (e) {}
+  }
 
   try {
-    if (localStorage.getItem("tasbihUserName")) {
-      nameInput.value = localStorage.getItem("tasbihUserName");
-    }
-    nameInput.addEventListener("input", function () {
-      try { localStorage.setItem("tasbihUserName", nameInput.value); } catch (e) {}
-    });
+    var saved = localStorage.getItem("tasbihUserName");
+    if (saved) document.getElementById("nameInput").value = saved;
   } catch (e) {}
 
-  const paraGrid = document.getElementById("paraGrid");
-  const selectedParaTitle = document.getElementById("selectedParaTitle");
-  for (let i = 1; i <= 30; i++) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "para-item";
-    btn.textContent = "P" + i;
-    btn.addEventListener("click", function () {
-      document.querySelectorAll(".para-item").forEach(function (el) { el.classList.remove("selected"); });
-      btn.classList.add("selected");
-      selectedPara = "Quran Para " + i;
-      selectedParaTitle.textContent = selectedPara;
-    });
-    paraGrid.appendChild(btn);
+  var grid = document.getElementById("paraGrid");
+  for (var i = 1; i <= 30; i++) {
+    (function (num) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "para-item";
+      btn.innerText = "P" + num;
+      btn.onclick = function () {
+        var all = document.querySelectorAll(".para-item");
+        for (var j = 0; j < all.length; j++) all[j].className = "para-item";
+        btn.className = "para-item selected";
+        selectedPara = "Quran Para " + num;
+        document.getElementById("selectedParaTitle").innerText = selectedPara;
+      };
+      grid.appendChild(btn);
+    })(i);
   }
+</script>
+
+<script>
+  // PASTE YOUR TWO GOOGLE LINKS BELOW (Keep everything on one single line):
+  var PREFILLED_FORM_URL = "PASTE_YOUR_GOOGLE_FORM_LINK_HERE";
+  var PUBLISHED_SHEET_CSV_URL = "PASTE_YOUR_PUBLISHED_CSV_LINK_HERE";
 
   function submitToGoogleForm(topic, countVal, statusVal) {
-    const rawName = nameInput.value.trim();
+    var rawName = document.getElementById("nameInput").value.trim();
+    var msg = document.getElementById("statusMsg");
     if (!rawName) {
-      statusMsg.textContent = "Please enter your name first.";
-      nameInput.focus();
+      msg.innerText = "Please enter your name first.";
+      document.getElementById("nameInput").focus();
       return;
     }
+    if (!PREFILLED_FORM_URL || PREFILLED_FORM_URL.indexOf("PASTE_YOUR") !== -1) {
+      msg.innerText = "Form URL not set yet. Paste your pre-filled Google Form link in the code.";
+      return;
+    }
+    var finalUrl = PREFILLED_FORM_URL
+      .replace("TESTNAME", encodeURIComponent(rawName))
+      .replace("TESTDHIKR", encodeURIComponent(topic))
+      .replace("999", encodeURIComponent(String(countVal)))
+      .replace("TESTSTATUS", encodeURIComponent(statusVal));
+
+    window.open(finalUrl, "_blank");
+  }
+
+  function sendTasbih() {
+    if (count <= 0) {
