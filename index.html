@@ -14,8 +14,9 @@
   .stat-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 8px 4px; }
   .stat-val { font-size: 1.15rem; font-weight: 800; color: #14532d; line-height: 1.2; }
   .stat-lbl { font-size: 0.65rem; font-weight: 700; color: #166534; text-transform: uppercase; letter-spacing: 0.02em; margin-top: 2px; }
-  .tabs { display: flex; gap: 6px; background: #eef2f0; padding: 4px; border-radius: 10px; margin-bottom: 16px; }
-  .tab { flex: 1; padding: 9px; border: none; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; background: transparent; color: #4b5563; }
+  .tabs { display: flex; gap: 5px; background: #eef2f0; padding: 4px; border-radius: 10px; margin-bottom: 16px; }
+  .tab { flex: 1; padding: 9px 6px; border: none; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; background: transparent; color: #4b5563; }
+  .tab.settings-tab { flex: 0 0 42px; font-size: 1rem; }
   .tab.active { background: #15803d; color: #ffffff; }
   .dhikr { font-size: 1.35rem; font-weight: 700; margin-bottom: 12px; color: #14532d; }
   .tap-btn { width: 170px; height: 170px; border-radius: 50%; border: none; background: #15803d; color: #fff; font-size: 2.7rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 0 #14532d; margin: 4px auto 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; user-select: none; }
@@ -24,6 +25,8 @@
   .quick-row { display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; }
   .btn-quick { padding: 8px 18px; border: 1px solid #bbf7d0; border-radius: 999px; background: #f0fdf4; color: #166534; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
   .row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .field-group { text-align: left; margin-bottom: 12px; }
+  .field-label { display: block; font-size: 0.78rem; font-weight: 700; color: #166534; margin-bottom: 4px; }
   input, select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; background: #fff; }
   .btn { flex: 1; padding: 11px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.92rem; }
   .btn-reset { background: #fee2e2; color: #991b1b; }
@@ -48,12 +51,14 @@
     <div class="tabs">
       <button class="tab active" id="tabTasbih" type="button" onclick="switchTab('tasbih')">Tasbih & Yasin</button>
       <button class="tab" id="tabQuran" type="button" onclick="switchTab('quran')">Quran Para (1–30)</button>
+      <button class="tab settings-tab" id="tabSettings" type="button" onclick="switchTab('settings')" title="Google Links Settings">⚙️</button>
     </div>
 
-    <div class="row">
+    <div id="nameRow" class="row">
       <input type="text" id="nameInput" placeholder="Enter your name" oninput="saveName()" />
     </div>
 
+    <!-- TASBIH & YASIN TAB -->
     <div id="tasbihSection">
       <div class="dhikr" id="dhikrTitle">Astaghfirullah</div>
       <button class="tap-btn" type="button" onclick="addCount(1)">
@@ -82,6 +87,7 @@
       </div>
     </div>
 
+    <!-- QURAN PARA TAB -->
     <div id="quranSection" style="display: none;">
       <div class="dhikr" id="selectedParaTitle">Select a Para (1–30)</div>
       <div class="para-grid" id="paraGrid"></div>
@@ -96,6 +102,23 @@
       </div>
     </div>
 
+    <!-- SETTINGS TAB -->
+    <div id="settingsSection" style="display: none;">
+      <div class="dhikr">Google Links Setup</div>
+      <div class="field-group">
+        <label class="field-label" for="formUrlInput">1. Pre-filled Google Form URL</label>
+        <input type="url" id="formUrlInput" placeholder="https://google.com?..." />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="csvUrlInput">2. Published Google Sheet CSV URL</label>
+        <input type="url" id="csvUrlInput" placeholder="https://google.com" />
+      </div>
+      <div class="row">
+        <button class="btn btn-reset" type="button" onclick="clearLinks()">Clear</button>
+        <button class="btn btn-send" type="button" onclick="saveLinks()">Save & Refresh</button>
+      </div>
+    </div>
+
     <div class="note" id="statusMsg">
       Enter your name above, then tap the green circle to count.
     </div>
@@ -104,6 +127,26 @@
 <script>
   var count = 0;
   var selectedPara = "";
+
+  // Optional default fallbacks if you ever want to hardcode them later
+  var DEFAULT_FORM_URL = "";
+  var DEFAULT_CSV_URL = "";
+
+  function getFormUrl() {
+    try {
+      return (localStorage.getItem("tasbihFormUrl") || DEFAULT_FORM_URL).trim();
+    } catch (e) {
+      return DEFAULT_FORM_URL;
+    }
+  }
+
+  function getCsvUrl() {
+    try {
+      return (localStorage.getItem("tasbihCsvUrl") || DEFAULT_CSV_URL).trim();
+    } catch (e) {
+      return DEFAULT_CSV_URL;
+    }
+  }
 
   function addCount(n) {
     count = count + n;
@@ -135,72 +178,14 @@
   }
 
   function switchTab(tab) {
-    if (tab === "tasbih") {
-      document.getElementById("tabTasbih").className = "tab active";
-      document.getElementById("tabQuran").className = "tab";
-      document.getElementById("tasbihSection").style.display = "block";
-      document.getElementById("quranSection").style.display = "none";
-    } else {
-      document.getElementById("tabQuran").className = "tab active";
-      document.getElementById("tabTasbih").className = "tab";
-      document.getElementById("quranSection").style.display = "block";
-      document.getElementById("tasbihSection").style.display = "none";
-    }
-  }
+    document.getElementById("tabTasbih").className = (tab === "tasbih") ? "tab active" : "tab";
+    document.getElementById("tabQuran").className = (tab === "quran") ? "tab active" : "tab";
+    document.getElementById("tabSettings").className = (tab === "settings") ? "tab settings-tab active" : "tab settings-tab";
 
-  function saveName() {
-    try { localStorage.setItem("tasbihUserName", document.getElementById("nameInput").value); } catch (e) {}
-  }
+    document.getElementById("tasbihSection").style.display = (tab === "tasbih") ? "block" : "none";
+    document.getElementById("quranSection").style.display = (tab === "quran") ? "block" : "none";
+    document.getElementById("settingsSection").style.display = (tab === "settings") ? "block" : "none";
+    document.getElementById("nameRow").style.display = (tab === "settings") ? "none" : "flex";
 
-  try {
-    var saved = localStorage.getItem("tasbihUserName");
-    if (saved) document.getElementById("nameInput").value = saved;
-  } catch (e) {}
-
-  var grid = document.getElementById("paraGrid");
-  for (var i = 1; i <= 30; i++) {
-    (function (num) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "para-item";
-      btn.innerText = "P" + num;
-      btn.onclick = function () {
-        var all = document.querySelectorAll(".para-item");
-        for (var j = 0; j < all.length; j++) all[j].className = "para-item";
-        btn.className = "para-item selected";
-        selectedPara = "Quran Para " + num;
-        document.getElementById("selectedParaTitle").innerText = selectedPara;
-      };
-      grid.appendChild(btn);
-    })(i);
-  }
-</script>
-
-<script>
-  // PASTE YOUR TWO GOOGLE LINKS BELOW (Keep everything on one single line):
-  var PREFILLED_FORM_URL = "PASTE_YOUR_GOOGLE_FORM_LINK_HERE";
-  var PUBLISHED_SHEET_CSV_URL = "PASTE_YOUR_PUBLISHED_CSV_LINK_HERE";
-
-  function submitToGoogleForm(topic, countVal, statusVal) {
-    var rawName = document.getElementById("nameInput").value.trim();
-    var msg = document.getElementById("statusMsg");
-    if (!rawName) {
-      msg.innerText = "Please enter your name first.";
-      document.getElementById("nameInput").focus();
-      return;
-    }
-    if (!PREFILLED_FORM_URL || PREFILLED_FORM_URL.indexOf("PASTE_YOUR") !== -1) {
-      msg.innerText = "Form URL not set yet. Paste your pre-filled Google Form link in the code.";
-      return;
-    }
-    var finalUrl = PREFILLED_FORM_URL
-      .replace("TESTNAME", encodeURIComponent(rawName))
-      .replace("TESTDHIKR", encodeURIComponent(topic))
-      .replace("999", encodeURIComponent(String(countVal)))
-      .replace("TESTSTATUS", encodeURIComponent(statusVal));
-
-    window.open(finalUrl, "_blank");
-  }
-
-  function sendTasbih() {
-    if (count <= 0) {
+    if (tab === "settings") {
+      document.getElementById("formUrlInput").value = getFormUrl();
