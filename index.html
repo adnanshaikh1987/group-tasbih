@@ -6,23 +6,24 @@
 <title>Group Tasbih & Quran</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
-html,body{touch-action:manipulation}
 body{margin:0;padding:10px;background:#f4f7f5;color:#1a2e22;display:flex;justify-content:center}
 .card{width:100%;max-width:430px;background:#fff;border-radius:16px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,.08);text-align:center}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
 .st{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:6px 4px}
 .v{font-size:1.05rem;font-weight:800;color:#14532d}.l{font-size:.6rem;font-weight:700;color:#166534;text-transform:uppercase}
 .tabs{display:flex;gap:4px;background:#eef2f0;padding:4px;border-radius:10px;margin-bottom:10px}
-.tab{flex:1;padding:8px 3px;border:0;border-radius:8px;font-weight:600;font-size:.78rem;cursor:pointer;background:0;color:#4b5563}
-.tab.gear{flex:0 0 36px;font-size:.95rem}.tab.on{background:#15803d;color:#fff}
-.ttl{font-size:1.2rem;font-weight:700;margin-bottom:4px;color:#14532d}
+.tab{flex:1;padding:8px 3px;border:0;border-radius:8px;font-weight:600;font-size:.82rem;cursor:pointer;background:0;color:#4b5563}
+.tab.gear{flex:0 0 38px;font-size:.95rem}.tab.on{background:#15803d;color:#fff}
+.hl-box{background:#dcfce7;border:2px solid #16a34a;border-radius:10px;padding:6px 8px;margin-bottom:10px}
+.hl-sel{width:100%;border:0;background:transparent;color:#14532d;font-weight:800;font-size:1.05rem;text-align:center;outline:none;cursor:pointer}
+.ttl{font-size:1.15rem;font-weight:700;margin-bottom:4px;color:#14532d}
 .sub-info{font-size:.78rem;color:#b45309;font-weight:600;min-height:18px;margin-bottom:6px}
 .tap{width:145px;height:145px;border-radius:50%;border:0;background:#15803d;color:#fff;font-size:2.3rem;font-weight:700;cursor:pointer;box-shadow:0 5px 0 #14532d;margin:4px auto 10px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .tap:active{transform:translateY(3px);box-shadow:0 2px 0 #14532d}.sub{font-size:.7rem;opacity:.9;margin-top:4px}
 .qr{display:flex;gap:8px;justify-content:center;margin-bottom:10px}
 .qb{padding:6px 15px;border:1px solid #bbf7d0;border-radius:999px;background:#f0fdf4;color:#166534;font-weight:600;cursor:pointer}
 .row{display:flex;gap:8px;margin-bottom:9px}
-input,select{width:100%;padding:9px 10px;border:1px solid #d1d5db;border-radius:8px;font-size:.9rem}
+input{width:100%;padding:9px 10px;border:1px solid #d1d5db;border-radius:8px;font-size:.9rem}
 .btn{flex:1;padding:10px;border:0;border-radius:8px;font-weight:600;cursor:pointer;font-size:.86rem}
 .red{background:#fee2e2;color:#991b1b}.teal{background:#0f766e;color:#fff}.amb{background:#d97706;color:#fff}.dred{background:#b91c1c;color:#fff}
 .pg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:9px}
@@ -31,12 +32,14 @@ input,select{width:100%;padding:9px 10px;border:1px solid #d1d5db;border-radius:
 .pb.on{background:#15803d!important;color:#fff!important;border-color:#14532d!important}
 .legend{display:flex;justify-content:center;gap:12px;font-size:.7rem;color:#4b5563;margin-bottom:9px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:middle}
-.logbox{max-height:220px;overflow-y:auto;text-align:left;border:1px solid #e5e7eb;border-radius:10px;padding:6px;margin-bottom:9px;background:#f9fafb}
-.litem{display:flex;justify-content:space-between;padding:6px 8px;border-bottom:1px solid #e5e7eb;font-size:.8rem}
+.logbox{max-height:170px;overflow-y:auto;text-align:left;border:1px solid #e5e7eb;border-radius:10px;padding:6px;margin-bottom:9px;background:#f9fafb}
+.litem{display:flex;justify-content:space-between;padding:6px 8px;border-bottom:1px solid #e5e7eb;font-size:.78rem}
 .litem:last-child{border-bottom:0}.lwho{font-weight:700;color:#14532d}.lval{font-weight:600;color:#0f766e}
-.hr{border:0;border-top:1px solid #e5e7eb;margin:12px 0}
-.note{font-size:.76rem;color:#6b7280;margin-top:6px}
-.ded{margin-top:10px;padding-top:8px;border-top:1px solid #e5e7eb;font-size:.74rem;font-weight:600;color:#166534;font-style:italic}
+.hr{border:0;border-top:1px solid #e5e7eb;margin:10px 0}
+.note{font-size:.78rem;color:#374151;font-weight:600;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:20px}
+.spin{width:14px;height:14px;border:2.5px solid #bbf7d0;border-top-color:#15803d;border-radius:50%;animation:sp .7s linear infinite;display:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ded{margin-top:10px;padding-top:8px;border-top:1px solid #e5e7eb;font-size:.82rem;font-weight:800;color:#14532d;letter-spacing:.2px}
 </style>
 </head>
 <body>
@@ -52,16 +55,22 @@ input,select{width:100%;padding:9px 10px;border:1px solid #d1d5db;border-radius:
   <div class="tabs">
     <button class="tab on" id="b1" type="button" onclick="tab(1)">Tasbih</button>
     <button class="tab" id="b2" type="button" onclick="tab(2)">Quran (1–30)</button>
-    <button class="tab" id="b3" type="button" onclick="tab(3)">Who Read</button>
-    <button class="tab gear" id="b4" type="button" onclick="tab(4)">&#9881;</button>
+    <button class="tab gear" id="b3" type="button" onclick="tab(3)">&#9881;</button>
   </div>
   <div id="nrow" class="row"><input id="uname" placeholder="Enter your name" oninput="ls('u',this.value)"></div>
   <div id="sec1">
-    <div class="ttl" id="dtitle">Astaghfirullah</div>
+    <div class="hl-box">
+      <select class="hl-sel" id="dsel" onchange="chgD()">
+        <option value="Astaghfirullah">Astaghfirullah</option>
+        <option value="Darood Sharif">Darood Sharif</option>
+        <option value="Kalma">Kalma</option>
+        <option value="Surah Yasin">Surah Yasin</option>
+        <option value="Custom">Custom Dhikr...</option>
+      </select>
+    </div>
+    <div class="row" id="crow" style="display:none"><input id="cdhikr" placeholder="Type custom dhikr"></div>
     <button class="tap" type="button" onclick="add(1)"><span id="num">0</span><span class="sub">TAP TO COUNT</span></button>
     <div class="qr"><button class="qb" type="button" onclick="add(33)">+33</button><button class="qb" type="button" onclick="add(100)">+100</button></div>
-    <div class="row"><select id="dsel" onchange="chgD()"><option value="Astaghfirullah">Astaghfirullah</option><option value="Darood Sharif">Darood Sharif</option><option value="Kalma">Kalma</option><option value="Surah Yasin">Surah Yasin</option><option value="Custom">Custom Dhikr...</option></select></div>
-    <div class="row" id="crow" style="display:none"><input id="cdhikr" placeholder="Type custom dhikr" oninput="updT()"></div>
     <div class="row"><button class="btn red" type="button" onclick="rst()">Reset</button><button class="btn teal" type="button" onclick="sendT()">Send Count</button></div>
   </div>
   <div id="sec2" style="display:none">
@@ -72,18 +81,15 @@ input,select{width:100%;padding:9px 10px;border:1px solid #d1d5db;border-radius:
     <div class="row"><button class="btn amb" type="button" onclick="sendP('Reading (Claimed)')">Claim (Reading)</button><button class="btn teal" type="button" onclick="sendP('Completed')">Completed</button></div>
   </div>
   <div id="sec3" style="display:none">
-    <div class="ttl">Recent Group Activity</div>
-    <div class="logbox" id="loglist"><div style="padding:12px;color:#6b7280;font-size:.8rem">No entries yet.</div></div>
-    <div class="row"><button class="btn teal" type="button" onclick="callApi('')">Refresh List</button></div>
-  </div>
-  <div id="sec4" style="display:none">
-    <div class="ttl">Settings & Reset</div>
-    <div class="row"><input id="furl" placeholder="Override Web App URL (/exec)"></div>
-    <div class="row"><button class="btn red" type="button" onclick="clrL()">Use Default</button><button class="btn teal" type="button" onclick="savL()">Save & Refresh</button></div>
+    <div class="ttl">Who Read What</div>
+    <div class="logbox" id="loglist"><div style="padding:10px;color:#6b7280;font-size:.8rem">No entries yet.</div></div>
+    <div class="row"><button class="btn teal" type="button" onclick="callApi('',true)">Refresh Activity</button></div>
     <hr class="hr">
+    <div class="row"><input id="furl" placeholder="Override Web App URL (/exec)"></div>
+    <div class="row"><button class="btn red" type="button" onclick="clrL()">Default URL</button><button class="btn teal" type="button" onclick="savL()">Save URL</button></div>
     <div class="row"><button class="btn dred" type="button" onclick="resetAll()">Archive & Reset All Counts</button></div>
   </div>
-  <div class="note" id="msg">Enter your name above, then tap the green circle to count.</div>
+  <div class="note"><span class="spin" id="spn"></span><span id="msg">Enter your name above, then tap the green circle.</span></div>
   <div class="ded">Made by Adnan in a fond memory of all marhoomeen</div>
 </div>
 <script>
@@ -92,6 +98,7 @@ var c=0,selNum=0,paraMap=new Object(),logs=new Array(),pendingCb=null;
 function ls(k,v){try{return v===undefined?(localStorage.getItem(k)||""):localStorage.setItem(k,v)}catch(e){return""}}
 function el(i){return document.getElementById(i)}
 function getApi(){var s=ls("f");return s?s:(BUILTIN_API.indexOf("PASTE_YOUR")===-1?BUILTIN_API:"")}
+function setStat(txt,busy){el("msg").innerText=txt;el("spn").style.display=busy?"inline-block":"none"}
 function renderGrid(){
   var g=el("pgrid");
   if(!g.children.length){
@@ -104,45 +111,50 @@ function renderGrid(){
   for(var j=1;j<=30;j++){var inf=paraMap[String(j)];g.children[j-1].className="pb"+(inf?(inf.done?" done":" claimed"):"")+(selNum===j?" on":"")}
 }
 function renderLogs(){
-  var box=el("loglist");if(!logs.length){box.innerHTML='<div style="padding:12px;color:#6b7280;font-size:.8rem">No entries yet.</div>';return}
+  var box=el("loglist");if(!logs.length){box.innerHTML='<div style="padding:10px;color:#6b7280;font-size:.8rem">No entries yet.</div>';return}
   var h="";for(var i=0;i<logs.length;i++){var r=logs[i],det=r.status==="Tasbih"?(r.topic+" (+"+r.count+")"):(r.topic+" - "+r.status);h+='<div class="litem"><span class="lwho">'+r.who+'</span><span class="lval">'+det+'</span></div>'}
   box.innerHTML=h;
 }
 (function(){el("uname").value=ls("u");renderGrid()})();
 function add(n){c+=n;el("num").innerText=c}
-function rst(){c=0;el("num").innerText=0;el("msg").innerText="Reset to 0."}
+function rst(){c=0;el("num").innerText=0;setStat("Reset to 0.",false)}
 function getD(){return el("dsel").value==="Custom"?(el("cdhikr").value.trim()||"Custom Dhikr"):el("dsel").value}
-function updT(){el("dtitle").innerText=getD()}
-function chgD(){el("crow").style.display=el("dsel").value==="Custom"?"flex":"none";updT()}
-function tab(n){for(var i=1;i<=4;i++){el("sec"+i).style.display=i===n?"block":"none";el("b"+i).className=(i===4?"tab gear":"tab")+(i===n?" on":"")}el("nrow").style.display=(n===3||n===4)?"none":"flex";if(n===3)renderLogs();if(n===4)el("furl").value=getApi()}
-function savL(){ls("f",el("furl").value.trim());callApi("");tab(1);el("msg").innerText="URL saved & refreshed!"}
-function clrL(){ls("f","");el("furl").value=getApi();callApi("");el("msg").innerText="Reverted to built-in URL."}
+function chgD(){el("crow").style.display=el("dsel").value==="Custom"?"flex":"none"}
+function tab(n){
+  for(var i=1;i<=3;i++){el("sec"+i).style.display=i===n?"block":"none";el("b"+i).className=(i===3?"tab gear":"tab")+(i===n?" on":"")}
+  el("nrow").style.display=n===3?"none":"flex";
+  if(n===3){renderLogs();el("furl").value=getApi()}
+}
+function savL(){ls("f",el("furl").value.trim());callApi("",true);tab(1)}
+function clrL(){ls("f","");el("furl").value=getApi();callApi("",true)}
 function onApiResp(d){
   el("t1").innerText=(d.astagh||0).toLocaleString();el("t2").innerText=(d.darood||0).toLocaleString();el("t3").innerText=(d.kalma||0).toLocaleString();
   el("t4").innerText=(d.yasin||0).toLocaleString();el("t5").innerText=(d.paras||0)+" / 30";el("t6").innerText=(d.all||0).toLocaleString();
-  paraMap=d.paraMap||new Object();renderGrid();logs=d.logs||new Array();renderLogs();if(pendingCb){pendingCb();pendingCb=null}
+  paraMap=d.paraMap||new Object();renderGrid();logs=d.logs||new Array();renderLogs();
+  if(pendingCb){pendingCb();pendingCb=null}else{setStat("Updated.",false)}
 }
-function callApi(qs){
-  var api=getApi();if(!api)return;var old=el("jsonp");if(old)old.remove();
+function callApi(qs,spin){
+  var api=getApi();if(!api)return;if(spin)setStat("Refreshing...",true);
+  var old=el("jsonp");if(old)old.remove();
   var s=document.createElement("script");s.id="jsonp";s.src=api+(api.indexOf("?")>-1?"&":"?")+"callback=onApiResp"+qs+"&t="+Date.now();
-  s.onerror=function(){el("msg").innerText="Error: Check Web App access is Anyone."};document.body.appendChild(s);
+  s.onerror=function(){setStat("Error: Check Web App access is Anyone.",false)};document.body.appendChild(s);
 }
 function send(t,cnt,st,cb){
   var nm=el("uname").value.trim(),api=getApi();
-  if(!nm){el("msg").innerText="Enter your name first.";return}if(!api){el("msg").innerText="Set BUILTIN_API in code first.";return}
-  el("msg").innerText="Saving...";pendingCb=function(){el("msg").innerText="Saved & totals updated!";if(cb)cb()};
-  callApi("&name="+encodeURIComponent(nm)+"&topic="+encodeURIComponent(t)+"&count="+cnt+"&status="+encodeURIComponent(st));
+  if(!nm){setStat("Enter your name first.",false);return}if(!api){setStat("Set BUILTIN_API in code first.",false);return}
+  setStat("Saving...",true);pendingCb=function(){setStat("Saved & totals updated!",false);if(cb)cb()};
+  callApi("&name="+encodeURIComponent(nm)+"&topic="+encodeURIComponent(t)+"&count="+cnt+"&status="+encodeURIComponent(st),false);
 }
-function sendT(){if(c<=0){el("msg").innerText="Tap counter first.";return}send(getD(),c,"Tasbih",function(){c=0;el("num").innerText=0})}
-function sendP(st){if(!selNum){el("msg").innerText="Select a Para first.";return}send("Quran Para "+selNum,1,st,function(){var x=paraMap[String(selNum)];if(x)el("pwho").innerText=x.done?"Completed by "+x.who:"Claimed by "+x.who})}
+function sendT(){if(c<=0){setStat("Tap counter first.",false);return}send(getD(),c,"Tasbih",function(){c=0;el("num").innerText=0})}
+function sendP(st){if(!selNum){setStat("Select a Para first.",false);return}send("Quran Para "+selNum,1,st,function(){var x=paraMap[String(selNum)];if(x)el("pwho").innerText=x.done?"Completed by "+x.who:"Claimed by "+x.who})}
 function resetAll(){
-  var api=getApi();if(!api){el("msg").innerText="Set BUILTIN_API first.";return}
+  var api=getApi();if(!api){setStat("Set BUILTIN_API first.",false);return}
   if(!confirm("Archive all current data to a backup tab in Google Sheets and reset all counters to 0?"))return;
-  el("msg").innerText="Archiving & resetting...";
-  pendingCb=function(){selNum=0;el("ptitle").innerText="Select a Para (1–30)";el("pwho").innerText="";tab(1);el("msg").innerText="Archived to Google Sheet & reset to 0!"};
-  callApi("&action=reset");
+  setStat("Archiving & resetting...",true);
+  pendingCb=function(){selNum=0;el("ptitle").innerText="Select a Para (1–30)";el("pwho").innerText="";tab(1);setStat("Archived to Google Sheet & reset to 0!",false)};
+  callApi("&action=reset",false);
 }
-callApi("");
+callApi("",false);
 </script>
 </body>
 </html>
