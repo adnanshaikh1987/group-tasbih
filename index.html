@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Group Tasbih & Quran</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
@@ -10,27 +10,23 @@ body{margin:0;padding:12px;background:#f4f7f5;color:#1a2e22;display:flex;justify
 .card{width:100%;max-width:430px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.08);text-align:center}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
 .st{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:7px 4px}
-.v{font-size:1.1rem;font-weight:800;color:#14532d}
-.l{font-size:.62rem;font-weight:700;color:#166534;text-transform:uppercase}
+.v{font-size:1.1rem;font-weight:800;color:#14532d}.l{font-size:.62rem;font-weight:700;color:#166534;text-transform:uppercase}
 .tabs{display:flex;gap:5px;background:#eef2f0;padding:4px;border-radius:10px;margin-bottom:12px}
-.tab{flex:1;padding:8px 5px;border:none;border-radius:8px;font-weight:600;font-size:.84rem;cursor:pointer;background:0;color:#4b5563}
-.tab.gear{flex:0 0 40px;font-size:1rem}
-.tab.on{background:#15803d;color:#fff}
+.tab{flex:1;padding:8px 5px;border:0;border-radius:8px;font-weight:600;font-size:.84rem;cursor:pointer;background:0;color:#4b5563}
+.tab.gear{flex:0 0 40px;font-size:1rem}.tab.on{background:#15803d;color:#fff}
 .ttl{font-size:1.25rem;font-weight:700;margin-bottom:4px;color:#14532d}
 .sub-info{font-size:.8rem;color:#b45309;font-weight:600;min-height:18px;margin-bottom:8px}
-.tap{width:160px;height:160px;border-radius:50%;border:none;background:#15803d;color:#fff;font-size:2.5rem;font-weight:700;cursor:pointer;box-shadow:0 5px 0 #14532d;margin:4px auto 12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.tap:active{transform:translateY(3px);box-shadow:0 2px 0 #14532d}
-.sub{font-size:.72rem;opacity:.9;margin-top:4px}
+.tap{width:160px;height:160px;border-radius:50%;border:0;background:#15803d;color:#fff;font-size:2.5rem;font-weight:700;cursor:pointer;box-shadow:0 5px 0 #14532d;margin:4px auto 12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tap:active{transform:translateY(3px);box-shadow:0 2px 0 #14532d}.sub{font-size:.72rem;opacity:.9;margin-top:4px}
 .qr{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
 .qb{padding:7px 16px;border:1px solid #bbf7d0;border-radius:999px;background:#f0fdf4;color:#166534;font-weight:600;cursor:pointer}
 .row{display:flex;gap:8px;margin-bottom:10px}
 input,select{width:100%;padding:9px 11px;border:1px solid #d1d5db;border-radius:8px;font-size:.92rem}
-.btn{flex:1;padding:10px;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:.9rem}
+.btn{flex:1;padding:10px;border:0;border-radius:8px;font-weight:600;cursor:pointer;font-size:.9rem}
 .red{background:#fee2e2;color:#991b1b}.teal{background:#0f766e;color:#fff}.grn{background:#15803d;color:#fff}
 .pg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px}
 .pb{padding:8px 2px;border:1px solid #d1d5db;border-radius:8px;background:#f9fafb;font-size:.8rem;font-weight:600;cursor:pointer;color:#1f2937}
-.pb.claimed{background:#fef3c7;border-color:#f59e0b;color:#92400e}
-.pb.done{background:#dcfce7;border-color:#22c55e;color:#166534}
+.pb.claimed{background:#fef3c7;border-color:#f59e0b;color:#92400e}.pb.done{background:#dcfce7;border-color:#22c55e;color:#166534}
 .pb.on{background:#15803d!important;color:#fff!important;border-color:#14532d!important}
 .legend{display:flex;justify-content:center;gap:12px;font-size:.72rem;color:#4b5563;margin-bottom:10px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
@@ -52,21 +48,18 @@ input,select{width:100%;padding:9px 11px;border:1px solid #d1d5db;border-radius:
     <button class="tab" id="b2" onclick="tab(2)">Quran Para (1–30)</button>
     <button class="tab gear" id="b3" onclick="tab(3)">&#9881;</button>
   </div>
-  <div id="nrow" class="row"><input id="uname" placeholder="Enter your name" oninput="ls('u',this.value)" /></div>
+  <div id="nrow" class="row"><input id="uname" placeholder="Enter your name" oninput="ls('u',this.value)"></div>
   <div id="sec1">
     <div class="ttl" id="dtitle">Astaghfirullah</div>
     <button class="tap" onclick="add(1)"><span id="num">0</span><span class="sub">TAP TO COUNT</span></button>
     <div class="qr"><button class="qb" onclick="add(33)">+33</button><button class="qb" onclick="add(100)">+100</button></div>
     <div class="row">
       <select id="dsel" onchange="chgD()">
-        <option value="Astaghfirullah">Astaghfirullah</option>
-        <option value="Darood Sharif">Darood Sharif</option>
-        <option value="Kalma">Kalma</option>
-        <option value="Surah Yasin">Surah Yasin</option>
-        <option value="Custom">Custom Dhikr...</option>
+        <option value="Astaghfirullah">Astaghfirullah</option><option value="Darood Sharif">Darood Sharif</option>
+        <option value="Kalma">Kalma</option><option value="Surah Yasin">Surah Yasin</option><option value="Custom">Custom Dhikr...</option>
       </select>
     </div>
-    <div class="row" id="crow" style="display:none"><input id="cdhikr" placeholder="Type custom dhikr" oninput="updT()" /></div>
+    <div class="row" id="crow" style="display:none"><input id="cdhikr" placeholder="Type custom dhikr" oninput="updT()"></div>
     <div class="row"><button class="btn red" onclick="rst()">Reset</button><button class="btn teal" onclick="sendT()">Send Count</button></div>
   </div>
   <div id="sec2" style="display:none">
@@ -78,17 +71,12 @@ input,select{width:100%;padding:9px 11px;border:1px solid #d1d5db;border-radius:
       <span><i class="dot" style="background:#fef3c7;border:1px solid #f59e0b"></i>Claimed</span>
       <span><i class="dot" style="background:#dcfce7;border:1px solid #22c55e"></i>Completed</span>
     </div>
-    <div class="row">
-      <select id="pstat">
-        <option value="Reading (Claimed)">Status: Reading (Claimed)</option>
-        <option value="Completed">Status: Completed</option>
-      </select>
-    </div>
+    <div class="row"><select id="pstat"><option value="Reading (Claimed)">Status: Reading (Claimed)</option><option value="Completed">Status: Completed</option></select></div>
     <div class="row"><button class="btn teal" onclick="sendP()">Submit Para</button></div>
   </div>
   <div id="sec3" style="display:none">
     <div class="ttl">Google Sheet Setup</div>
-    <div class="row"><input id="furl" placeholder="Paste Apps Script Web App URL (/exec)" /></div>
+    <div class="row"><input id="furl" placeholder="Paste Apps Script Web App URL (/exec)"></div>
     <div class="row"><button class="btn red" onclick="clrL()">Clear</button><button class="btn teal" onclick="savL()">Save & Refresh</button></div>
     <div class="row"><button class="btn grn" onclick="shrL()">Copy WhatsApp Share Link</button></div>
   </div>
@@ -101,79 +89,40 @@ function el(i){return document.getElementById(i)}
 function renderGrid(){
   var g=el("pgrid");g.innerHTML="";
   for(var i=1;i<=30;i++){
-    var b=document.createElement("button"),info=paraMap[String(i)];
-    b.className="pb"+(info?(info.done?" done":" claimed"):"")+(selNum===i?" on":"");
-    b.innerText="P"+i;
-    b.onclick=(function(n){return function(){
-      selNum=n;el("ptitle").innerText="Quran Para "+n;
-      var inf=paraMap[String(n)];
-      el("pwho").innerText=inf?(inf.done?"Completed by "+inf.who:"Claimed by "+inf.who):"Available to claim";
-      renderGrid();
-    }})(i);
+    var b=document.createElement("button"),inf=paraMap[String(i)];
+    b.className="pb"+(inf?(inf.done?" done":" claimed"):"")+(selNum===i?" on":"");b.innerText="P"+i;
+    b.onclick=(function(n){return function(){selNum=n;el("ptitle").innerText="Quran Para "+n;var x=paraMap[String(n)];el("pwho").innerText=x?(x.done?"Completed by "+x.who:"Claimed by "+x.who):"Available to claim";renderGrid()}})(i);
     g.appendChild(b);
   }
 }
-(function(){
-  var p=new URLSearchParams(location.search);
-  if(p.get("api"))ls("f",p.get("api"));
-  el("uname").value=ls("u");
-  renderGrid();
-})();
+(function(){var p=new URLSearchParams(location.search);if(p.get("api"))ls("f",p.get("api"));el("uname").value=ls("u");renderGrid()})();
 function add(n){c+=n;el("num").innerText=c}
 function rst(){c=0;el("num").innerText=0;el("msg").innerText="Reset to 0."}
 function getD(){return el("dsel").value==="Custom"?(el("cdhikr").value.trim()||"Custom Dhikr"):el("dsel").value}
 function updT(){el("dtitle").innerText=getD()}
 function chgD(){el("crow").style.display=el("dsel").value==="Custom"?"flex":"none";updT()}
-function tab(n){
-  for(var i=1;i<=3;i++){el("sec"+i).style.display=i===n?"block":"none";el("b"+i).className=(i===3?"tab gear":"tab")+(i===n?" on":"")}
-  el("nrow").style.display=n===3?"none":"flex";
-  if(n===3)el("furl").value=ls("f");
-}
-function savL(){ls("f",el("furl").value.trim());load();tab(1);el("msg").innerText="URL saved & refreshed!"}
+function tab(n){for(var i=1;i<=3;i++){el("sec"+i).style.display=i===n?"block":"none";el("b"+i).className=(i===3?"tab gear":"tab")+(i===n?" on":"")}el("nrow").style.display=n===3?"none":"flex";if(n===3)el("furl").value=ls("f")}
+function savL(){ls("f",el("furl").value.trim());callApi("");tab(1);el("msg").innerText="URL saved & refreshed!"}
 function clrL(){el("furl").value="";ls("f","");el("msg").innerText="Cleared."}
-function shrL(){
-  var f=el("furl").value.trim();
-  if(!f){el("msg").innerText="Paste Web App URL first.";return}
-  var u=location.origin+location.pathname+"?api="+encodeURIComponent(f);
-  if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){el("msg").innerText="WhatsApp link copied!"});
-  else prompt("Copy link:",u);
-}
-function drawTotals(d){
-  el("t1").innerText=(d.astagh||0).toLocaleString();
-  el("t2").innerText=(d.darood||0).toLocaleString();
-  el("t3").innerText=(d.kalma||0).toLocaleString();
-  el("t4").innerText=(d.yasin||0).toLocaleString();
-  el("t5").innerText=(d.paras||0)+" / 30";
-  el("t6").innerText=(d.all||0).toLocaleString();
-  if(d.paraMap){paraMap=d.paraMap;renderGrid();}
-}
+function shrL(){var f=el("furl").value.trim();if(!f){el("msg").innerText="Paste Web App URL first.";return}var u=location.origin+location.pathname+"?api="+encodeURIComponent(f);if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){el("msg").innerText="WhatsApp link copied!"});else prompt("Copy link:",u)}
 function onApiResp(d){
-  drawTotals(d);
-  if(pendingCb){el("msg").innerText="Saved & totals updated!";pendingCb();pendingCb=null;}
+  el("t1").innerText=(d.astagh||0).toLocaleString();el("t2").innerText=(d.darood||0).toLocaleString();el("t3").innerText=(d.kalma||0).toLocaleString();
+  el("t4").innerText=(d.yasin||0).toLocaleString();el("t5").innerText=(d.paras||0)+" / 30";el("t6").innerText=(d.all||0).toLocaleString();
+  if(d.paraMap){paraMap=d.paraMap;renderGrid()}if(pendingCb){el("msg").innerText="Saved & totals updated!";pendingCb();pendingCb=null}
 }
 function callApi(qs){
-  var api=ls("f");if(!api)return;
-  var old=el("jsonp");if(old)old.remove();
-  var s=document.createElement("script");s.id="jsonp";
-  s.src=api+(api.indexOf("?")>-1?"&":"?")+"callback=onApiResp"+qs+"&t="+Date.now();
-  s.onerror=function(){el("msg").innerText="Error: Make sure Apps Script is deployed to Anyone.";};
-  document.body.appendChild(s);
+  var api=ls("f");if(!api)return;var old=el("jsonp");if(old)old.remove();
+  var s=document.createElement("script");s.id="jsonp";s.src=api+(api.indexOf("?")>-1?"&":"?")+"callback=onApiResp"+qs+"&t="+Date.now();
+  s.onerror=function(){el("msg").innerText="Error: Check Web App access is Anyone."};document.body.appendChild(s);
 }
 function send(t,cnt,st,cb){
   var nm=el("uname").value.trim(),api=ls("f");
-  if(!nm){el("msg").innerText="Enter your name first.";return}
-  if(!api){el("msg").innerText="Tap gear icon to paste Web App URL first.";return}
-  el("msg").innerText="Saving to Google Sheet...";pendingCb=cb||function(){};
-  callApi("&name="+encodeURIComponent(nm)+"&topic="+encodeURIComponent(t)+"&count="+cnt+"&status="+encodeURIComponent(st));
+  if(!nm){el("msg").innerText="Enter your name first.";return}if(!api){el("msg").innerText="Tap gear icon to paste Web App URL first.";return}
+  el("msg").innerText="Saving...";pendingCb=cb||function(){};callApi("&name="+encodeURIComponent(nm)+"&topic="+encodeURIComponent(t)+"&count="+cnt+"&status="+encodeURIComponent(st));
 }
 function sendT(){if(c<=0){el("msg").innerText="Tap counter first.";return}send(getD(),c,"Tasbih",function(){c=0;el("num").innerText=0})}
-function sendP(){
-  if(!selNum){el("msg").innerText="Select a Para first.";return}
-  var st=el("pstat").value;
-  send("Quran Para "+selNum,1,st,function(){
-    var inf=paraMap[String(selNum)];
-  if(inf)el("pwho").innerText=inf.done?"Completed by "+inf.who:"Claimed by "+inf.who;
-});
-}
-function load(){pendingCb=null;callApi("");}
-load();
+function sendP(){if(!selNum){el("msg").innerText="Select a Para first.";return}send("Quran Para "+selNum,1,el("pstat").value,function(){var x=paraMap[String(selNum)];if(x)el("pwho").innerText=x.done?"Completed by "+x.who:"Claimed by "+x.who})}
+callApi("");
+</script>
+</body>
+</html>
