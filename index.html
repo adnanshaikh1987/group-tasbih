@@ -7,32 +7,36 @@
 <style>
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
 html,body{touch-action:manipulation}
-body{margin:0;padding:12px;background:#f4f7f5;color:#1a2e22;display:flex;justify-content:center}
-.card{width:100%;max-width:430px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.08);text-align:center}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
-.st{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:7px 4px}
-.v{font-size:1.1rem;font-weight:800;color:#14532d}.l{font-size:.62rem;font-weight:700;color:#166534;text-transform:uppercase}
-.tabs{display:flex;gap:5px;background:#eef2f0;padding:4px;border-radius:10px;margin-bottom:12px}
-.tab{flex:1;padding:8px 5px;border:0;border-radius:8px;font-weight:600;font-size:.84rem;cursor:pointer;background:0;color:#4b5563}
-.tab.gear{flex:0 0 40px;font-size:1rem}.tab.on{background:#15803d;color:#fff}
-.ttl{font-size:1.25rem;font-weight:700;margin-bottom:4px;color:#14532d}
-.sub-info{font-size:.8rem;color:#b45309;font-weight:600;min-height:18px;margin-bottom:8px}
-.tap{width:160px;height:160px;border-radius:50%;border:0;background:#15803d;color:#fff;font-size:2.5rem;font-weight:700;cursor:pointer;box-shadow:0 5px 0 #14532d;margin:4px auto 12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.tap:active{transform:translateY(3px);box-shadow:0 2px 0 #14532d}.sub{font-size:.72rem;opacity:.9;margin-top:4px}
-.qr{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
-.qb{padding:7px 16px;border:1px solid #bbf7d0;border-radius:999px;background:#f0fdf4;color:#166534;font-weight:600;cursor:pointer}
-.row{display:flex;gap:8px;margin-bottom:10px}
-input,select{width:100%;padding:9px 11px;border:1px solid #d1d5db;border-radius:8px;font-size:.92rem}
-.btn{flex:1;padding:10px;border:0;border-radius:8px;font-weight:600;cursor:pointer;font-size:.9rem}
-.red{background:#fee2e2;color:#991b1b}.teal{background:#0f766e;color:#fff}
-.pg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px}
+body{margin:0;padding:10px;background:#f4f7f5;color:#1a2e22;display:flex;justify-content:center}
+.card{width:100%;max-width:430px;background:#fff;border-radius:16px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,.08);text-align:center}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.st{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:6px 4px}
+.v{font-size:1.05rem;font-weight:800;color:#14532d}.l{font-size:.6rem;font-weight:700;color:#166534;text-transform:uppercase}
+.tabs{display:flex;gap:4px;background:#eef2f0;padding:4px;border-radius:10px;margin-bottom:10px}
+.tab{flex:1;padding:8px 3px;border:0;border-radius:8px;font-weight:600;font-size:.78rem;cursor:pointer;background:0;color:#4b5563}
+.tab.gear{flex:0 0 36px;font-size:.95rem}.tab.on{background:#15803d;color:#fff}
+.ttl{font-size:1.2rem;font-weight:700;margin-bottom:4px;color:#14532d}
+.sub-info{font-size:.78rem;color:#b45309;font-weight:600;min-height:18px;margin-bottom:6px}
+.tap{width:145px;height:145px;border-radius:50%;border:0;background:#15803d;color:#fff;font-size:2.3rem;font-weight:700;cursor:pointer;box-shadow:0 5px 0 #14532d;margin:4px auto 10px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tap:active{transform:translateY(3px);box-shadow:0 2px 0 #14532d}.sub{font-size:.7rem;opacity:.9;margin-top:4px}
+.qr{display:flex;gap:8px;justify-content:center;margin-bottom:10px}
+.qb{padding:6px 15px;border:1px solid #bbf7d0;border-radius:999px;background:#f0fdf4;color:#166534;font-weight:600;cursor:pointer}
+.row{display:flex;gap:8px;margin-bottom:9px}
+input,select{width:100%;padding:9px 10px;border:1px solid #d1d5db;border-radius:8px;font-size:.9rem}
+.btn{flex:1;padding:10px;border:0;border-radius:8px;font-weight:600;cursor:pointer;font-size:.86rem}
+.red{background:#fee2e2;color:#991b1b}.teal{background:#0f766e;color:#fff}.amb{background:#d97706;color:#fff}.dred{background:#b91c1c;color:#fff}
+.pg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:9px}
 .pb{padding:8px 2px;border:1px solid #d1d5db;border-radius:8px;background:#f9fafb;font-size:.8rem;font-weight:600;cursor:pointer;color:#1f2937}
 .pb.claimed{background:#fef3c7;border-color:#f59e0b;color:#92400e}.pb.done{background:#dcfce7;border-color:#22c55e;color:#166534}
 .pb.on{background:#15803d!important;color:#fff!important;border-color:#14532d!important}
-.legend{display:flex;justify-content:center;gap:12px;font-size:.72rem;color:#4b5563;margin-bottom:10px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
-.note{font-size:.78rem;color:#6b7280;margin-top:6px}
-.ded{margin-top:14px;padding-top:10px;border-top:1px solid #e5e7eb;font-size:.76rem;font-weight:600;color:#166534;font-style:italic}
+.legend{display:flex;justify-content:center;gap:12px;font-size:.7rem;color:#4b5563;margin-bottom:9px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.logbox{max-height:220px;overflow-y:auto;text-align:left;border:1px solid #e5e7eb;border-radius:10px;padding:6px;margin-bottom:9px;background:#f9fafb}
+.litem{display:flex;justify-content:space-between;padding:6px 8px;border-bottom:1px solid #e5e7eb;font-size:.8rem}
+.litem:last-child{border-bottom:0}.lwho{font-weight:700;color:#14532d}.lval{font-weight:600;color:#0f766e}
+.hr{border:0;border-top:1px solid #e5e7eb;margin:12px 0}
+.note{font-size:.76rem;color:#6b7280;margin-top:6px}
+.ded{margin-top:10px;padding-top:8px;border-top:1px solid #e5e7eb;font-size:.74rem;font-weight:600;color:#166534;font-style:italic}
 </style>
 </head>
 <body>
@@ -46,21 +50,17 @@ input,select{width:100%;padding:9px 11px;border:1px solid #d1d5db;border-radius:
     <div class="st"><div class="v" id="t6">0</div><div class="l">All Dhikr</div></div>
   </div>
   <div class="tabs">
-    <button class="tab on" id="b1" type="button" onclick="tab(1)">Tasbih & Yasin</button>
-    <button class="tab" id="b2" type="button" onclick="tab(2)">Quran Para (1–30)</button>
-    <button class="tab gear" id="b3" type="button" onclick="tab(3)">&#9881;</button>
+    <button class="tab on" id="b1" type="button" onclick="tab(1)">Tasbih</button>
+    <button class="tab" id="b2" type="button" onclick="tab(2)">Quran (1–30)</button>
+    <button class="tab" id="b3" type="button" onclick="tab(3)">Who Read</button>
+    <button class="tab gear" id="b4" type="button" onclick="tab(4)">&#9881;</button>
   </div>
   <div id="nrow" class="row"><input id="uname" placeholder="Enter your name" oninput="ls('u',this.value)"></div>
   <div id="sec1">
     <div class="ttl" id="dtitle">Astaghfirullah</div>
     <button class="tap" type="button" onclick="add(1)"><span id="num">0</span><span class="sub">TAP TO COUNT</span></button>
     <div class="qr"><button class="qb" type="button" onclick="add(33)">+33</button><button class="qb" type="button" onclick="add(100)">+100</button></div>
-    <div class="row">
-      <select id="dsel" onchange="chgD()">
-        <option value="Astaghfirullah">Astaghfirullah</option><option value="Darood Sharif">Darood Sharif</option>
-        <option value="Kalma">Kalma</option><option value="Surah Yasin">Surah Yasin</option><option value="Custom">Custom Dhikr...</option>
-      </select>
-    </div>
+    <div class="row"><select id="dsel" onchange="chgD()"><option value="Astaghfirullah">Astaghfirullah</option><option value="Darood Sharif">Darood Sharif</option><option value="Kalma">Kalma</option><option value="Surah Yasin">Surah Yasin</option><option value="Custom">Custom Dhikr...</option></select></div>
     <div class="row" id="crow" style="display:none"><input id="cdhikr" placeholder="Type custom dhikr" oninput="updT()"></div>
     <div class="row"><button class="btn red" type="button" onclick="rst()">Reset</button><button class="btn teal" type="button" onclick="sendT()">Send Count</button></div>
   </div>
@@ -68,25 +68,27 @@ input,select{width:100%;padding:9px 11px;border:1px solid #d1d5db;border-radius:
     <div class="ttl" id="ptitle">Select a Para (1–30)</div>
     <div class="sub-info" id="pwho"></div>
     <div class="pg" id="pgrid"></div>
-    <div class="legend">
-      <span><i class="dot" style="background:#f9fafb;border:1px solid #d1d5db"></i>Free</span>
-      <span><i class="dot" style="background:#fef3c7;border:1px solid #f59e0b"></i>Claimed</span>
-      <span><i class="dot" style="background:#dcfce7;border:1px solid #22c55e"></i>Completed</span>
-    </div>
-    <div class="row"><select id="pstat"><option value="Reading (Claimed)">Status: Reading (Claimed)</option><option value="Completed">Status: Completed</option></select></div>
-    <div class="row"><button class="btn teal" type="button" onclick="sendP()">Submit Para</button></div>
+    <div class="legend"><span><i class="dot" style="background:#f9fafb;border:1px solid #d1d5db"></i>Free</span><span><i class="dot" style="background:#fef3c7;border:1px solid #f59e0b"></i>Claimed</span><span><i class="dot" style="background:#dcfce7;border:1px solid #22c55e"></i>Completed</span></div>
+    <div class="row"><button class="btn amb" type="button" onclick="sendP('Reading (Claimed)')">Claim (Reading)</button><button class="btn teal" type="button" onclick="sendP('Completed')">Completed</button></div>
   </div>
   <div id="sec3" style="display:none">
-    <div class="ttl">Google Sheet Setup</div>
+    <div class="ttl">Recent Group Activity</div>
+    <div class="logbox" id="loglist"><div style="padding:12px;color:#6b7280;font-size:.8rem">No entries yet.</div></div>
+    <div class="row"><button class="btn teal" type="button" onclick="callApi('')">Refresh List</button></div>
+  </div>
+  <div id="sec4" style="display:none">
+    <div class="ttl">Settings & Reset</div>
     <div class="row"><input id="furl" placeholder="Override Web App URL (/exec)"></div>
     <div class="row"><button class="btn red" type="button" onclick="clrL()">Use Default</button><button class="btn teal" type="button" onclick="savL()">Save & Refresh</button></div>
+    <hr class="hr">
+    <div class="row"><button class="btn dred" type="button" onclick="resetAll()">Archive & Reset All Counts</button></div>
   </div>
   <div class="note" id="msg">Enter your name above, then tap the green circle to count.</div>
-  <div class="ded">Made by Adnan for Isaale Sawaab of all marhoomeen.</div>
+  <div class="ded">Made by Adnan in a fond memory of all marhoomeen</div>
 </div>
 <script>
 var BUILTIN_API="https://script.google.com/macros/s/AKfycbxy4-1nlEmXy5SE36AGvBZAFcD-qLw2SRFfL02hKOduzIJz9iQ0ctipWA2HWVkRYQ9v/exec";
-var c=0,selNum=0,paraMap={},pendingCb=null;
+var c=0,selNum=0,paraMap=new Object(),logs=new Array(),pendingCb=null;
 function ls(k,v){try{return v===undefined?(localStorage.getItem(k)||""):localStorage.setItem(k,v)}catch(e){return""}}
 function el(i){return document.getElementById(i)}
 function getApi(){var s=ls("f");return s?s:(BUILTIN_API.indexOf("PASTE_YOUR")===-1?BUILTIN_API:"")}
@@ -95,19 +97,16 @@ function renderGrid(){
   if(!g.children.length){
     for(var i=1;i<=30;i++){
       var b=document.createElement("button");b.type="button";b.innerText="P"+i;
-      b.onclick=(function(n){return function(){
-        selNum=n;el("ptitle").innerText="Quran Para "+n;
-        var x=paraMap[String(n)];
-        el("pwho").innerText=x?(x.done?"Completed by "+x.who:"Claimed by "+x.who):"Available to claim";
-        renderGrid();
-      }})(i);
+      b.onclick=(function(n){return function(){selNum=n;el("ptitle").innerText="Quran Para "+n;var x=paraMap[String(n)];el("pwho").innerText=x?(x.done?"Completed by "+x.who:"Claimed by "+x.who):"Available to claim";renderGrid()}})(i);
       g.appendChild(b);
     }
   }
-  for(var j=1;j<=30;j++){
-    var inf=paraMap[String(j)];
-    g.children[j-1].className="pb"+(inf?(inf.done?" done":" claimed"):"")+(selNum===j?" on":"");
-  }
+  for(var j=1;j<=30;j++){var inf=paraMap[String(j)];g.children[j-1].className="pb"+(inf?(inf.done?" done":" claimed"):"")+(selNum===j?" on":"")}
+}
+function renderLogs(){
+  var box=el("loglist");if(!logs.length){box.innerHTML='<div style="padding:12px;color:#6b7280;font-size:.8rem">No entries yet.</div>';return}
+  var h="";for(var i=0;i<logs.length;i++){var r=logs[i],det=r.status==="Tasbih"?(r.topic+" (+"+r.count+")"):(r.topic+" - "+r.status);h+='<div class="litem"><span class="lwho">'+r.who+'</span><span class="lval">'+det+'</span></div>'}
+  box.innerHTML=h;
 }
 (function(){el("uname").value=ls("u");renderGrid()})();
 function add(n){c+=n;el("num").innerText=c}
@@ -115,13 +114,13 @@ function rst(){c=0;el("num").innerText=0;el("msg").innerText="Reset to 0."}
 function getD(){return el("dsel").value==="Custom"?(el("cdhikr").value.trim()||"Custom Dhikr"):el("dsel").value}
 function updT(){el("dtitle").innerText=getD()}
 function chgD(){el("crow").style.display=el("dsel").value==="Custom"?"flex":"none";updT()}
-function tab(n){for(var i=1;i<=3;i++){el("sec"+i).style.display=i===n?"block":"none";el("b"+i).className=(i===3?"tab gear":"tab")+(i===n?" on":"")}el("nrow").style.display=n===3?"none":"flex";if(n===3)el("furl").value=getApi()}
+function tab(n){for(var i=1;i<=4;i++){el("sec"+i).style.display=i===n?"block":"none";el("b"+i).className=(i===4?"tab gear":"tab")+(i===n?" on":"")}el("nrow").style.display=(n===3||n===4)?"none":"flex";if(n===3)renderLogs();if(n===4)el("furl").value=getApi()}
 function savL(){ls("f",el("furl").value.trim());callApi("");tab(1);el("msg").innerText="URL saved & refreshed!"}
 function clrL(){ls("f","");el("furl").value=getApi();callApi("");el("msg").innerText="Reverted to built-in URL."}
 function onApiResp(d){
   el("t1").innerText=(d.astagh||0).toLocaleString();el("t2").innerText=(d.darood||0).toLocaleString();el("t3").innerText=(d.kalma||0).toLocaleString();
   el("t4").innerText=(d.yasin||0).toLocaleString();el("t5").innerText=(d.paras||0)+" / 30";el("t6").innerText=(d.all||0).toLocaleString();
-  if(d.paraMap){paraMap=d.paraMap;renderGrid()}if(pendingCb){el("msg").innerText="Saved & totals updated!";pendingCb();pendingCb=null}
+  paraMap=d.paraMap||new Object();renderGrid();logs=d.logs||new Array();renderLogs();if(pendingCb){pendingCb();pendingCb=null}
 }
 function callApi(qs){
   var api=getApi();if(!api)return;var old=el("jsonp");if(old)old.remove();
@@ -131,10 +130,18 @@ function callApi(qs){
 function send(t,cnt,st,cb){
   var nm=el("uname").value.trim(),api=getApi();
   if(!nm){el("msg").innerText="Enter your name first.";return}if(!api){el("msg").innerText="Set BUILTIN_API in code first.";return}
-  el("msg").innerText="Saving...";pendingCb=cb||function(){};callApi("&name="+encodeURIComponent(nm)+"&topic="+encodeURIComponent(t)+"&count="+cnt+"&status="+encodeURIComponent(st));
+  el("msg").innerText="Saving...";pendingCb=function(){el("msg").innerText="Saved & totals updated!";if(cb)cb()};
+  callApi("&name="+encodeURIComponent(nm)+"&topic="+encodeURIComponent(t)+"&count="+cnt+"&status="+encodeURIComponent(st));
 }
 function sendT(){if(c<=0){el("msg").innerText="Tap counter first.";return}send(getD(),c,"Tasbih",function(){c=0;el("num").innerText=0})}
-function sendP(){if(!selNum){el("msg").innerText="Select a Para first.";return}send("Quran Para "+selNum,1,el("pstat").value,function(){var x=paraMap[String(selNum)];if(x)el("pwho").innerText=x.done?"Completed by "+x.who:"Claimed by "+x.who})}
+function sendP(st){if(!selNum){el("msg").innerText="Select a Para first.";return}send("Quran Para "+selNum,1,st,function(){var x=paraMap[String(selNum)];if(x)el("pwho").innerText=x.done?"Completed by "+x.who:"Claimed by "+x.who})}
+function resetAll(){
+  var api=getApi();if(!api){el("msg").innerText="Set BUILTIN_API first.";return}
+  if(!confirm("Archive all current data to a backup tab in Google Sheets and reset all counters to 0?"))return;
+  el("msg").innerText="Archiving & resetting...";
+  pendingCb=function(){selNum=0;el("ptitle").innerText="Select a Para (1–30)";el("pwho").innerText="";tab(1);el("msg").innerText="Archived to Google Sheet & reset to 0!"};
+  callApi("&action=reset");
+}
 callApi("");
 </script>
 </body>
