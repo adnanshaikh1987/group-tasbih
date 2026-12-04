@@ -76,16 +76,17 @@ input,select{width:100%;padding:9px 11px;border:1px solid #d1d5db;border-radius:
   </div>
   <div id="sec3" style="display:none">
     <div class="ttl">Google Sheet Setup</div>
-    <div class="row"><input id="furl" placeholder="Paste Apps Script Web App URL (/exec)"></div>
-    <div class="row"><button class="btn red" onclick="clrL()">Clear</button><button class="btn teal" onclick="savL()">Save & Refresh</button></div>
-    <div class="row"><button class="btn grn" onclick="shrL()">Copy WhatsApp Share Link</button></div>
+    <div class="row"><input id="furl" placeholder="Override Web App URL (/exec)"></div>
+    <div class="row"><button class="btn red" onclick="clrL()">Use Default</button><button class="btn teal" onclick="savL()">Save & Refresh</button></div>
   </div>
   <div class="note" id="msg">Enter your name above, then tap the green circle to count.</div>
 </div>
 <script>
+var BUILTIN_API="https://script.google.com/macros/s/AKfycbxy4-1nlEmXy5SE36AGvBZAFcD-qLw2SRFfL02hKOduzIJz9iQ0ctipWA2HWVkRYQ9v/exec";
 var c=0,selNum=0,paraMap={},pendingCb=null;
 function ls(k,v){try{return v===undefined?(localStorage.getItem(k)||""):localStorage.setItem(k,v)}catch(e){return""}}
 function el(i){return document.getElementById(i)}
+function getApi(){var s=ls("f");return s?s:(BUILTIN_API.indexOf("PASTE_YOUR")===-1?BUILTIN_API:"")}
 function renderGrid(){
   var g=el("pgrid");g.innerHTML="";
   for(var i=1;i<=30;i++){
@@ -95,29 +96,28 @@ function renderGrid(){
     g.appendChild(b);
   }
 }
-(function(){var p=new URLSearchParams(location.search);if(p.get("api"))ls("f",p.get("api"));el("uname").value=ls("u");renderGrid()})();
+(function(){el("uname").value=ls("u");renderGrid()})();
 function add(n){c+=n;el("num").innerText=c}
 function rst(){c=0;el("num").innerText=0;el("msg").innerText="Reset to 0."}
 function getD(){return el("dsel").value==="Custom"?(el("cdhikr").value.trim()||"Custom Dhikr"):el("dsel").value}
 function updT(){el("dtitle").innerText=getD()}
 function chgD(){el("crow").style.display=el("dsel").value==="Custom"?"flex":"none";updT()}
-function tab(n){for(var i=1;i<=3;i++){el("sec"+i).style.display=i===n?"block":"none";el("b"+i).className=(i===3?"tab gear":"tab")+(i===n?" on":"")}el("nrow").style.display=n===3?"none":"flex";if(n===3)el("furl").value=ls("f")}
+function tab(n){for(var i=1;i<=3;i++){el("sec"+i).style.display=i===n?"block":"none";el("b"+i).className=(i===3?"tab gear":"tab")+(i===n?" on":"")}el("nrow").style.display=n===3?"none":"flex";if(n===3)el("furl").value=getApi()}
 function savL(){ls("f",el("furl").value.trim());callApi("");tab(1);el("msg").innerText="URL saved & refreshed!"}
-function clrL(){el("furl").value="";ls("f","");el("msg").innerText="Cleared."}
-function shrL(){var f=el("furl").value.trim();if(!f){el("msg").innerText="Paste Web App URL first.";return}var u=location.origin+location.pathname+"?api="+encodeURIComponent(f);if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){el("msg").innerText="WhatsApp link copied!"});else prompt("Copy link:",u)}
+function clrL(){ls("f","");el("furl").value=getApi();callApi("");el("msg").innerText="Reverted to built-in URL."}
 function onApiResp(d){
   el("t1").innerText=(d.astagh||0).toLocaleString();el("t2").innerText=(d.darood||0).toLocaleString();el("t3").innerText=(d.kalma||0).toLocaleString();
   el("t4").innerText=(d.yasin||0).toLocaleString();el("t5").innerText=(d.paras||0)+" / 30";el("t6").innerText=(d.all||0).toLocaleString();
   if(d.paraMap){paraMap=d.paraMap;renderGrid()}if(pendingCb){el("msg").innerText="Saved & totals updated!";pendingCb();pendingCb=null}
 }
 function callApi(qs){
-  var api=ls("f");if(!api)return;var old=el("jsonp");if(old)old.remove();
+  var api=getApi();if(!api)return;var old=el("jsonp");if(old)old.remove();
   var s=document.createElement("script");s.id="jsonp";s.src=api+(api.indexOf("?")>-1?"&":"?")+"callback=onApiResp"+qs+"&t="+Date.now();
   s.onerror=function(){el("msg").innerText="Error: Check Web App access is Anyone."};document.body.appendChild(s);
 }
 function send(t,cnt,st,cb){
-  var nm=el("uname").value.trim(),api=ls("f");
-  if(!nm){el("msg").innerText="Enter your name first.";return}if(!api){el("msg").innerText="Tap gear icon to paste Web App URL first.";return}
+  var nm=el("uname").value.trim(),api=getApi();
+  if(!nm){el("msg").innerText="Enter your name first.";return}if(!api){el("msg").innerText="Set BUILTIN_API in code first.";return}
   el("msg").innerText="Saving...";pendingCb=cb||function(){};callApi("&name="+encodeURIComponent(nm)+"&topic="+encodeURIComponent(t)+"&count="+cnt+"&status="+encodeURIComponent(st));
 }
 function sendT(){if(c<=0){el("msg").innerText="Tap counter first.";return}send(getD(),c,"Tasbih",function(){c=0;el("num").innerText=0})}
