@@ -143,3 +143,181 @@
       </div>
       <div class="field-group">
         <label class="field-label" for="csvUrlInput">2. Published Google Sheet CSV URL</label>
+var count = 0;
+var selectedPara = "";
+var DEFAULT_FORM_URL = "";
+var DEFAULT_CSV_URL = "";
+(function checkUrlParams() {
+try {
+var params = new URLSearchParams(window.location.search);
+if (params.get("form")) localStorage.setItem("tasbihFormUrl", params.get("form"));
+if (params.get("csv")) localStorage.setItem("tasbihCsvUrl", params.get("csv"));
+} catch (e) {}
+})();
+function getFormUrl() {
+try { return (localStorage.getItem("tasbihFormUrl") || DEFAULT_FORM_URL).trim(); } catch (e) { return DEFAULT_FORM_URL; }
+}
+function getCsvUrl() {
+try { return (localStorage.getItem("tasbihCsvUrl") || DEFAULT_CSV_URL).trim(); } catch (e) { return DEFAULT_CSV_URL; }
+}
+function addCount(n) {
+count = count + n;
+document.getElementById("countNum").innerText = count;
+}
+function resetCount() {
+count = 0;
+document.getElementById("countNum").innerText = 0;
+document.getElementById("statusMsg").innerText = "Counter reset to 0.";
+}
+function changeDhikr() {
+var val = document.getElementById("dhikrSelect").value;
+document.getElementById("customDhikrRow").style.display = (val === "Custom") ? "flex" : "none";
+updateTitle();
+}
+function getSelectedDhikr() {
+var val = document.getElementById("dhikrSelect").value;
+if (val === "Custom") {
+return document.getElementById("customDhikrInput").value.trim() || "Custom Dhikr";
+}
+return val;
+}
+function updateTitle() {
+document.getElementById("dhikrTitle").innerText = getSelectedDhikr();
+}
+function pickPara(num, btnEl) {
+var all = document.querySelectorAll(".para-item");
+for (var i = 0; i < all.length; i++) {
+all[i].className = "para-item";
+}
+btnEl.className = "para-item selected";
+selectedPara = "Quran Para " + num;
+document.getElementById("selectedParaTitle").innerText = selectedPara;
+}
+function switchTab(tab) {
+document.getElementById("tabTasbih").className = (tab === "tasbih") ? "tab active" : "tab";
+document.getElementById("tabQuran").className = (tab === "quran") ? "tab active" : "tab";
+document.getElementById("tabSettings").className = (tab === "settings") ? "tab settings-tab active" : "tab settings-tab";
+document.getElementById("tasbihSection").style.display = (tab === "tasbih") ? "block" : "none";
+document.getElementById("quranSection").style.display = (tab === "quran") ? "block" : "none";
+document.getElementById("settingsSection").style.display = (tab === "settings") ? "block" : "none";
+document.getElementById("nameRow").style.display = (tab === "settings") ? "none" : "flex";
+if (tab === "settings") {
+document.getElementById("formUrlInput").value = getFormUrl();
+document.getElementById("csvUrlInput").value = getCsvUrl();
+document.getElementById("statusMsg").innerText = "Paste your Form & CSV links, save, then copy the share link for WhatsApp.";
+} else {
+document.getElementById("statusMsg").innerText = "Enter your name above, then log your Tasbih or Quran Para.";
+}
+}
+function saveLinks() {
+var fUrl = document.getElementById("formUrlInput").value.trim();
+var cUrl = document.getElementById("csvUrlInput").value.trim();
+try {
+localStorage.setItem("tasbihFormUrl", fUrl);
+localStorage.setItem("tasbihCsvUrl", cUrl);
+} catch (e) {}
+loadLiveTotals();
+switchTab("tasbih");
+document.getElementById("statusMsg").innerText = "Google links saved! Live totals updated.";
+}
+function clearLinks() {
+document.getElementById("formUrlInput").value = "";
+document.getElementById("csvUrlInput").value = "";
+try {
+localStorage.removeItem("tasbihFormUrl");
+localStorage.removeItem("tasbihCsvUrl");
+} catch (e) {}
+document.getElementById("statusMsg").innerText = "Saved links cleared.";
+}
+function copyShareLink() {
+var fUrl = document.getElementById("formUrlInput").value.trim();
+var cUrl = document.getElementById("csvUrlInput").value.trim();
+if (!fUrl && !cUrl) {
+document.getElementById("statusMsg").innerText = "Paste at least one Google link above first.";
+return;
+}
+var base = window.location.origin + window.location.pathname;
+var shareUrl = base + "?form=" + encodeURIComponent(fUrl) + "&csv=" + encodeURIComponent(cUrl);
+if (navigator.clipboard) {
+navigator.clipboard.writeText(shareUrl).then(function () {
+document.getElementById("statusMsg").innerText = "Pre-configured link copied! Paste it directly in your WhatsApp group.";
+});
+} else {
+prompt("Copy this link for your WhatsApp group:", shareUrl);
+}
+}
+function saveName() {
+try { localStorage.setItem("tasbihUserName", document.getElementById("nameInput").value); } catch (e) {}
+}
+try {
+var saved = localStorage.getItem("tasbihUserName");
+if (saved) document.getElementById("nameInput").value = saved;
+} catch (e) {}
+function submitToGoogleForm(topic, countVal, statusVal) {
+var rawName = document.getElementById("nameInput").value.trim();
+var msg = document.getElementById("statusMsg");
+var formUrl = getFormUrl();
+if (!rawName) {
+msg.innerText = "Please enter your name first.";
+document.getElementById("nameInput").focus();
+return;
+}
+if (!formUrl) {
+msg.innerText = "Tap the ⚙️ icon above to paste your Google Form link first.";
+return;
+}
+var finalUrl = formUrl
+.replace("TESTNAME", encodeURIComponent(rawName))
+.replace("TESTDHIKR", encodeURIComponent(topic))
+.replace("999", encodeURIComponent(String(countVal)))
+.replace("TESTSTATUS", encodeURIComponent(statusVal));
+window.open(finalUrl, "_blank");
+}
+function sendTasbih() {
+if (count <= 0) {
+document.getElementById("statusMsg").innerText = "Tap the counter first before sending.";
+return;
+}
+submitToGoogleForm(getSelectedDhikr(), count, "Tasbih");
+}
+function sendPara() {
+if (!selectedPara) {
+document.getElementById("statusMsg").innerText = "Please select a Para (P1–P30) first.";
+return;
+}
+submitToGoogleForm(selectedPara, 1, document.getElementById("paraStatusSelect").value);
+}
+function loadLiveTotals() {
+var csvUrl = getCsvUrl();
+if (!csvUrl) return;
+fetch(csvUrl)
+.then(function (res) { return res.text(); })
+.then(function (text) {
+var rows = text.trim().split("\n").slice(1);
+var astagh = 0, darood = 0, kalma = 0, yasin = 0, allDhikr = 0;
+var completedParas = {};
+for (var i = 0; i < rows.length; i++) {
+var cols = rows[i].split(",");
+var topic = (cols[2] || "").replace(/"/g, "").trim().toLowerCase();
+var num = parseInt((cols[3] || "0").replace(/"/g, "").trim(), 10) || 0;
+var status = (cols[4] || "").replace(/"/g, "").trim().toLowerCase();
+if (status === "tasbih") {
+allDhikr += num;
+if (topic.indexOf("astagh") !== -1) astagh += num;
+else if (topic.indexOf("darood") !== -1 || topic.indexOf("durood") !== -1) darood += num;
+else if (topic.indexOf("kalma") !== -1) kalma += num;
+else if (topic.indexOf("yasin") !== -1) yasin += num;
+} else if (topic.indexOf("quran para") === 0 && status.indexOf("completed") !== -1) {
+completedParas[topic] = true;
+}
+}
+document.getElementById("totAstagh").innerText = astagh.toLocaleString();
+document.getElementById("totDarood").innerText = darood.toLocaleString();
+document.getElementById("totKalma").innerText = kalma.toLocaleString();
+document.getElementById("totYasin").innerText = yasin.toLocaleString();
+document.getElementById("totParas").innerText = Object.keys(completedParas).length + " / 30";
+document.getElementById("totAll").innerText = allDhikr.toLocaleString();
+})
+.catch(function () {});
+}
+loadLiveTotals();
