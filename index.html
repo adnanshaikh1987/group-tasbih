@@ -21,7 +21,7 @@ body{margin:0;padding:12px;background:#f4f7f5;color:#1a2e22;display:flex;justify
 .tap:active{transform:translateY(3px);box-shadow:0 2px 0 #14532d}
 .sub{font-size:.72rem;opacity:.9;margin-top:4px}
 .qr{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
-.qb{padding:7px 16px;border:1px solid #bbf7d0;border-radius:99px;background:#f0fdf4;color:#166534;font-weight:600;cursor:pointer}
+.qb{padding:7px 16px;border:1px solid #bbf7d0;border-radius:999px;background:#f0fdf4;color:#166534;font-weight:600;cursor:pointer}
 .row{display:flex;gap:8px;margin-bottom:10px}
 input,select{width:100%;padding:9px 11px;border:1px solid #d1d5db;border-radius:8px;font-size:.92rem}
 .btn{flex:1;padding:10px;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:.9rem}
@@ -73,11 +73,11 @@ input,select{width:100%;padding:9px 11px;border:1px solid #d1d5db;border-radius:
         <option value="Completed">Status: Completed</option>
       </select>
     </div>
-    <div class="row"><button class="btn teal" onclick="sendP()">Submit Para to Google Form</button></div>
+    <div class="row"><button class="btn teal" onclick="sendP()">Submit Para</button></div>
   </div>
   <div id="sec3" style="display:none">
-    <div class="ttl">Google Links Setup</div>
-    <div class="row"><input id="furl" placeholder="1. Pre-filled Google Form URL" /></div>
+    <div class="ttl">Google Sheet Setup</div>
+    <div class="row"><input id="furl" placeholder="1. Apps Script Web App URL (/exec)" /></div>
     <div class="row"><input id="curl" placeholder="2. Published Google Sheet CSV URL" /></div>
     <div class="row"><button class="btn red" onclick="clrL()">Clear</button><button class="btn teal" onclick="savL()">Save & Refresh</button></div>
     <div class="row"><button class="btn grn" onclick="shrL()">Copy WhatsApp Share Link</button></div>
@@ -90,7 +90,7 @@ function ls(k,v){try{return v===undefined?(localStorage.getItem(k)||""):localSto
 function el(i){return document.getElementById(i)}
 (function(){
   var p=new URLSearchParams(location.search);
-  if(p.get("form"))ls("f",p.get("form"));
+  if(p.get("api"))ls("f",p.get("api"));
   if(p.get("csv"))ls("c",p.get("csv"));
   el("uname").value=ls("u");
   var g=el("pgrid");
@@ -118,21 +118,24 @@ function clrL(){el("furl").value="";el("curl").value="";ls("f","");ls("c","");el
 function shrL(){
   var f=el("furl").value.trim(),csv=el("curl").value.trim();
   if(!f&&!csv){el("msg").innerText="Paste links first.";return}
-  var u=location.origin+location.pathname+"?form="+encodeURIComponent(f)+"&csv="+encodeURIComponent(csv);
+  var u=location.origin+location.pathname+"?api="+encodeURIComponent(f)+"&csv="+encodeURIComponent(csv);
   if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){el("msg").innerText="WhatsApp link copied!"});
   else prompt("Copy link:",u);
 }
-function send(t,cnt,st){
-  var nm=el("uname").value.trim(),f=ls("f");
+function send(t,cnt,st,cb){
+  var nm=el("uname").value.trim(),api=ls("f");
   if(!nm){el("msg").innerText="Enter your name first.";return}
-  if(!f){el("msg").innerText="Tap gear icon to paste Form URL first.";return}
-  window.open(f.replace("TESTNAME",encodeURIComponent(nm)).replace("TESTDHIKR",encodeURIComponent(t)).replace("999",cnt).replace("TESTSTATUS",encodeURIComponent(st)),"_blank");
+  if(!api){el("msg").innerText="Tap gear icon to paste Web App URL first.";return}
+  el("msg").innerText="Sending...";
+  fetch(api,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({name:nm,topic:t,count:cnt,status:st})})
+  .then(function(){el("msg").innerText="Saved to Google Sheet!";if(cb)cb();setTimeout(load,1500)})
+  .catch(function(){el("msg").innerText="Error sending. Check Web App URL."});
 }
-function sendT(){if(c<=0){el("msg").innerText="Tap counter first.";return}send(getD(),c,"Tasbih")}
+function sendT(){if(c<=0){el("msg").innerText="Tap counter first.";return}send(getD(),c,"Tasbih",function(){c=0;el("num").innerText=0})}
 function sendP(){if(!para){el("msg").innerText="Select a Para first.";return}send(para,1,el("pstat").value)}
 function load(){
   var csv=ls("c");if(!csv)return;
-  fetch(csv).then(function(r){return r.text()}).then(function(txt){
+  fetch(csv+(csv.indexOf("?")>-1?"&":"?")+"t="+Date.now()).then(function(r){return r.text()}).then(function(txt){
     var rows=txt.trim().split("\n").slice(1),a=0,d=0,k=0,y=0,tot=0,ps={};
     for(var i=0;i<rows.length;i++){
       var col=rows[i].split(","),t=(col[2]||"").replace(/"/g,"").trim().toLowerCase(),n=parseInt((col[3]||"0").replace(/"/g,""),10)||0,s=(col[4]||"").replace(/"/g,"").trim().toLowerCase();
