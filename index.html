@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Group Tasbih & Quran</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{touch-action:manipulation}
 body{margin:0;padding:12px;background:#f4f7f5;color:#1a2e22;display:flex;justify-content:center}
 .card{width:100%;max-width:430px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.08);text-align:center}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
@@ -23,7 +24,7 @@ body{margin:0;padding:12px;background:#f4f7f5;color:#1a2e22;display:flex;justify
 .row{display:flex;gap:8px;margin-bottom:10px}
 input,select{width:100%;padding:9px 11px;border:1px solid #d1d5db;border-radius:8px;font-size:.92rem}
 .btn{flex:1;padding:10px;border:0;border-radius:8px;font-weight:600;cursor:pointer;font-size:.9rem}
-.red{background:#fee2e2;color:#991b1b}.teal{background:#0f766e;color:#fff}.grn{background:#15803d;color:#fff}
+.red{background:#fee2e2;color:#991b1b}.teal{background:#0f766e;color:#fff}
 .pg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px}
 .pb{padding:8px 2px;border:1px solid #d1d5db;border-radius:8px;background:#f9fafb;font-size:.8rem;font-weight:600;cursor:pointer;color:#1f2937}
 .pb.claimed{background:#fef3c7;border-color:#f59e0b;color:#92400e}.pb.done{background:#dcfce7;border-color:#22c55e;color:#166534}
@@ -31,6 +32,7 @@ input,select{width:100%;padding:9px 11px;border:1px solid #d1d5db;border-radius:
 .legend{display:flex;justify-content:center;gap:12px;font-size:.72rem;color:#4b5563;margin-bottom:10px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
 .note{font-size:.78rem;color:#6b7280;margin-top:6px}
+.ded{margin-top:14px;padding-top:10px;border-top:1px solid #e5e7eb;font-size:.76rem;font-weight:600;color:#166534;font-style:italic}
 </style>
 </head>
 <body>
@@ -44,15 +46,15 @@ input,select{width:100%;padding:9px 11px;border:1px solid #d1d5db;border-radius:
     <div class="st"><div class="v" id="t6">0</div><div class="l">All Dhikr</div></div>
   </div>
   <div class="tabs">
-    <button class="tab on" id="b1" onclick="tab(1)">Tasbih & Yasin</button>
-    <button class="tab" id="b2" onclick="tab(2)">Quran Para (1–30)</button>
-    <button class="tab gear" id="b3" onclick="tab(3)">&#9881;</button>
+    <button class="tab on" id="b1" type="button" onclick="tab(1)">Tasbih & Yasin</button>
+    <button class="tab" id="b2" type="button" onclick="tab(2)">Quran Para (1–30)</button>
+    <button class="tab gear" id="b3" type="button" onclick="tab(3)">&#9881;</button>
   </div>
   <div id="nrow" class="row"><input id="uname" placeholder="Enter your name" oninput="ls('u',this.value)"></div>
   <div id="sec1">
     <div class="ttl" id="dtitle">Astaghfirullah</div>
-    <button class="tap" onclick="add(1)"><span id="num">0</span><span class="sub">TAP TO COUNT</span></button>
-    <div class="qr"><button class="qb" onclick="add(33)">+33</button><button class="qb" onclick="add(100)">+100</button></div>
+    <button class="tap" type="button" onclick="add(1)"><span id="num">0</span><span class="sub">TAP TO COUNT</span></button>
+    <div class="qr"><button class="qb" type="button" onclick="add(33)">+33</button><button class="qb" type="button" onclick="add(100)">+100</button></div>
     <div class="row">
       <select id="dsel" onchange="chgD()">
         <option value="Astaghfirullah">Astaghfirullah</option><option value="Darood Sharif">Darood Sharif</option>
@@ -60,7 +62,7 @@ input,select{width:100%;padding:9px 11px;border:1px solid #d1d5db;border-radius:
       </select>
     </div>
     <div class="row" id="crow" style="display:none"><input id="cdhikr" placeholder="Type custom dhikr" oninput="updT()"></div>
-    <div class="row"><button class="btn red" onclick="rst()">Reset</button><button class="btn teal" onclick="sendT()">Send Count</button></div>
+    <div class="row"><button class="btn red" type="button" onclick="rst()">Reset</button><button class="btn teal" type="button" onclick="sendT()">Send Count</button></div>
   </div>
   <div id="sec2" style="display:none">
     <div class="ttl" id="ptitle">Select a Para (1–30)</div>
@@ -72,14 +74,15 @@ input,select{width:100%;padding:9px 11px;border:1px solid #d1d5db;border-radius:
       <span><i class="dot" style="background:#dcfce7;border:1px solid #22c55e"></i>Completed</span>
     </div>
     <div class="row"><select id="pstat"><option value="Reading (Claimed)">Status: Reading (Claimed)</option><option value="Completed">Status: Completed</option></select></div>
-    <div class="row"><button class="btn teal" onclick="sendP()">Submit Para</button></div>
+    <div class="row"><button class="btn teal" type="button" onclick="sendP()">Submit Para</button></div>
   </div>
   <div id="sec3" style="display:none">
     <div class="ttl">Google Sheet Setup</div>
     <div class="row"><input id="furl" placeholder="Override Web App URL (/exec)"></div>
-    <div class="row"><button class="btn red" onclick="clrL()">Use Default</button><button class="btn teal" onclick="savL()">Save & Refresh</button></div>
+    <div class="row"><button class="btn red" type="button" onclick="clrL()">Use Default</button><button class="btn teal" type="button" onclick="savL()">Save & Refresh</button></div>
   </div>
   <div class="note" id="msg">Enter your name above, then tap the green circle to count.</div>
+  <div class="ded">Made by Adnan for Isaale Sawaab of all marhoomeen.</div>
 </div>
 <script>
 var BUILTIN_API="https://script.google.com/macros/s/AKfycbxy4-1nlEmXy5SE36AGvBZAFcD-qLw2SRFfL02hKOduzIJz9iQ0ctipWA2HWVkRYQ9v/exec";
@@ -88,12 +91,22 @@ function ls(k,v){try{return v===undefined?(localStorage.getItem(k)||""):localSto
 function el(i){return document.getElementById(i)}
 function getApi(){var s=ls("f");return s?s:(BUILTIN_API.indexOf("PASTE_YOUR")===-1?BUILTIN_API:"")}
 function renderGrid(){
-  var g=el("pgrid");g.innerHTML="";
-  for(var i=1;i<=30;i++){
-    var b=document.createElement("button"),inf=paraMap[String(i)];
-    b.className="pb"+(inf?(inf.done?" done":" claimed"):"")+(selNum===i?" on":"");b.innerText="P"+i;
-    b.onclick=(function(n){return function(){selNum=n;el("ptitle").innerText="Quran Para "+n;var x=paraMap[String(n)];el("pwho").innerText=x?(x.done?"Completed by "+x.who:"Claimed by "+x.who):"Available to claim";renderGrid()}})(i);
-    g.appendChild(b);
+  var g=el("pgrid");
+  if(!g.children.length){
+    for(var i=1;i<=30;i++){
+      var b=document.createElement("button");b.type="button";b.innerText="P"+i;
+      b.onclick=(function(n){return function(){
+        selNum=n;el("ptitle").innerText="Quran Para "+n;
+        var x=paraMap[String(n)];
+        el("pwho").innerText=x?(x.done?"Completed by "+x.who:"Claimed by "+x.who):"Available to claim";
+        renderGrid();
+      }})(i);
+      g.appendChild(b);
+    }
+  }
+  for(var j=1;j<=30;j++){
+    var inf=paraMap[String(j)];
+    g.children[j-1].className="pb"+(inf?(inf.done?" done":" claimed"):"")+(selNum===j?" on":"");
   }
 }
 (function(){el("uname").value=ls("u");renderGrid()})();
