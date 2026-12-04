@@ -31,6 +31,7 @@
   .btn { flex: 1; padding: 11px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.92rem; }
   .btn-reset { background: #fee2e2; color: #991b1b; }
   .btn-send { background: #0f766e; color: #ffffff; }
+  .btn-share { background: #15803d; color: #ffffff; }
   .para-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
   .para-item { padding: 9px 4px; border: 1px solid #d1d5db; border-radius: 8px; background: #f9fafb; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: #1f2937; }
   .para-item.selected { background: #15803d; color: #ffffff; border-color: #15803d; }
@@ -90,7 +91,38 @@
     <!-- QURAN PARA TAB -->
     <div id="quranSection" style="display: none;">
       <div class="dhikr" id="selectedParaTitle">Select a Para (1–30)</div>
-      <div class="para-grid" id="paraGrid"></div>
+      <div class="para-grid" id="paraGrid">
+        <button type="button" class="para-item" onclick="pickPara(1, this)">P1</button>
+        <button type="button" class="para-item" onclick="pickPara(2, this)">P2</button>
+        <button type="button" class="para-item" onclick="pickPara(3, this)">P3</button>
+        <button type="button" class="para-item" onclick="pickPara(4, this)">P4</button>
+        <button type="button" class="para-item" onclick="pickPara(5, this)">P5</button>
+        <button type="button" class="para-item" onclick="pickPara(6, this)">P6</button>
+        <button type="button" class="para-item" onclick="pickPara(7, this)">P7</button>
+        <button type="button" class="para-item" onclick="pickPara(8, this)">P8</button>
+        <button type="button" class="para-item" onclick="pickPara(9, this)">P9</button>
+        <button type="button" class="para-item" onclick="pickPara(10, this)">P10</button>
+        <button type="button" class="para-item" onclick="pickPara(11, this)">P11</button>
+        <button type="button" class="para-item" onclick="pickPara(12, this)">P12</button>
+        <button type="button" class="para-item" onclick="pickPara(13, this)">P13</button>
+        <button type="button" class="para-item" onclick="pickPara(14, this)">P14</button>
+        <button type="button" class="para-item" onclick="pickPara(15, this)">P15</button>
+        <button type="button" class="para-item" onclick="pickPara(16, this)">P16</button>
+        <button type="button" class="para-item" onclick="pickPara(17, this)">P17</button>
+        <button type="button" class="para-item" onclick="pickPara(18, this)">P18</button>
+        <button type="button" class="para-item" onclick="pickPara(19, this)">P19</button>
+        <button type="button" class="para-item" onclick="pickPara(20, this)">P20</button>
+        <button type="button" class="para-item" onclick="pickPara(21, this)">P21</button>
+        <button type="button" class="para-item" onclick="pickPara(22, this)">P22</button>
+        <button type="button" class="para-item" onclick="pickPara(23, this)">P23</button>
+        <button type="button" class="para-item" onclick="pickPara(24, this)">P24</button>
+        <button type="button" class="para-item" onclick="pickPara(25, this)">P25</button>
+        <button type="button" class="para-item" onclick="pickPara(26, this)">P26</button>
+        <button type="button" class="para-item" onclick="pickPara(27, this)">P27</button>
+        <button type="button" class="para-item" onclick="pickPara(28, this)">P28</button>
+        <button type="button" class="para-item" onclick="pickPara(29, this)">P29</button>
+        <button type="button" class="para-item" onclick="pickPara(30, this)">P30</button>
+      </div>
       <div class="row">
         <select id="paraStatusSelect">
           <option value="Reading (Claimed)">Status: Reading (Claimed)</option>
@@ -107,85 +139,7 @@
       <div class="dhikr">Google Links Setup</div>
       <div class="field-group">
         <label class="field-label" for="formUrlInput">1. Pre-filled Google Form URL</label>
-        <input type="url" id="formUrlInput" placeholder="https://google.com?..." />
+        <input type="url" id="formUrlInput" placeholder="https://google.com..." />
       </div>
       <div class="field-group">
         <label class="field-label" for="csvUrlInput">2. Published Google Sheet CSV URL</label>
-        <input type="url" id="csvUrlInput" placeholder="https://google.com" />
-      </div>
-      <div class="row">
-        <button class="btn btn-reset" type="button" onclick="clearLinks()">Clear</button>
-        <button class="btn btn-send" type="button" onclick="saveLinks()">Save & Refresh</button>
-      </div>
-    </div>
-
-    <div class="note" id="statusMsg">
-      Enter your name above, then tap the green circle to count.
-    </div>
-  </div>
-
-<script>
-  var count = 0;
-  var selectedPara = "";
-
-  // Optional default fallbacks if you ever want to hardcode them later
-  var DEFAULT_FORM_URL = "";
-  var DEFAULT_CSV_URL = "";
-
-  function getFormUrl() {
-    try {
-      return (localStorage.getItem("tasbihFormUrl") || DEFAULT_FORM_URL).trim();
-    } catch (e) {
-      return DEFAULT_FORM_URL;
-    }
-  }
-
-  function getCsvUrl() {
-    try {
-      return (localStorage.getItem("tasbihCsvUrl") || DEFAULT_CSV_URL).trim();
-    } catch (e) {
-      return DEFAULT_CSV_URL;
-    }
-  }
-
-  function addCount(n) {
-    count = count + n;
-    document.getElementById("countNum").innerText = count;
-  }
-
-  function resetCount() {
-    count = 0;
-    document.getElementById("countNum").innerText = 0;
-    document.getElementById("statusMsg").innerText = "Counter reset to 0.";
-  }
-
-  function changeDhikr() {
-    var val = document.getElementById("dhikrSelect").value;
-    document.getElementById("customDhikrRow").style.display = (val === "Custom") ? "flex" : "none";
-    updateTitle();
-  }
-
-  function getSelectedDhikr() {
-    var val = document.getElementById("dhikrSelect").value;
-    if (val === "Custom") {
-      return document.getElementById("customDhikrInput").value.trim() || "Custom Dhikr";
-    }
-    return val;
-  }
-
-  function updateTitle() {
-    document.getElementById("dhikrTitle").innerText = getSelectedDhikr();
-  }
-
-  function switchTab(tab) {
-    document.getElementById("tabTasbih").className = (tab === "tasbih") ? "tab active" : "tab";
-    document.getElementById("tabQuran").className = (tab === "quran") ? "tab active" : "tab";
-    document.getElementById("tabSettings").className = (tab === "settings") ? "tab settings-tab active" : "tab settings-tab";
-
-    document.getElementById("tasbihSection").style.display = (tab === "tasbih") ? "block" : "none";
-    document.getElementById("quranSection").style.display = (tab === "quran") ? "block" : "none";
-    document.getElementById("settingsSection").style.display = (tab === "settings") ? "block" : "none";
-    document.getElementById("nameRow").style.display = (tab === "settings") ? "none" : "flex";
-
-    if (tab === "settings") {
-      document.getElementById("formUrlInput").value = getFormUrl();
