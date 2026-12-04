@@ -2,322 +2,153 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Group Tasbih & Quran Khatam</title>
-<meta name="theme-color" content="#15803d" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>Group Tasbih & Quran</title>
 <style>
-  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-  html, body { touch-action: manipulation; }
-  body { margin: 0; padding: 14px; background: #f4f7f5; color: #1a2e22; display: flex; justify-content: center; min-height: 100vh; }
-  .card { width: 100%; max-width: 440px; background: #ffffff; border-radius: 16px; padding: 18px 16px 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); text-align: center; align-self: flex-start; }
-  .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-  .stat-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 8px 4px; }
-  .stat-val { font-size: 1.15rem; font-weight: 800; color: #14532d; line-height: 1.2; }
-  .stat-lbl { font-size: 0.65rem; font-weight: 700; color: #166534; text-transform: uppercase; letter-spacing: 0.02em; margin-top: 2px; }
-  .tabs { display: flex; gap: 5px; background: #eef2f0; padding: 4px; border-radius: 10px; margin-bottom: 16px; }
-  .tab { flex: 1; padding: 9px 6px; border: none; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; background: transparent; color: #4b5563; }
-  .tab.settings-tab { flex: 0 0 42px; font-size: 1rem; }
-  .tab.active { background: #15803d; color: #ffffff; }
-  .dhikr { font-size: 1.35rem; font-weight: 700; margin-bottom: 12px; color: #14532d; }
-  .tap-btn { width: 170px; height: 170px; border-radius: 50%; border: none; background: #15803d; color: #fff; font-size: 2.7rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 0 #14532d; margin: 4px auto 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; user-select: none; }
-  .tap-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #14532d; }
-  .tap-sub { font-size: 0.78rem; font-weight: 500; opacity: 0.9; margin-top: 4px; }
-  .quick-row { display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; }
-  .btn-quick { padding: 8px 18px; border: 1px solid #bbf7d0; border-radius: 999px; background: #f0fdf4; color: #166534; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
-  .row { display: flex; gap: 8px; margin-bottom: 12px; }
-  .field-group { text-align: left; margin-bottom: 12px; }
-  .field-label { display: block; font-size: 0.78rem; font-weight: 700; color: #166534; margin-bottom: 4px; }
-  input, select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; background: #fff; }
-  .btn { flex: 1; padding: 11px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.92rem; }
-  .btn-reset { background: #fee2e2; color: #991b1b; }
-  .btn-send { background: #0f766e; color: #ffffff; }
-  .btn-share { background: #15803d; color: #ffffff; }
-  .para-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
-  .para-item { padding: 9px 4px; border: 1px solid #d1d5db; border-radius: 8px; background: #f9fafb; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: #1f2937; }
-  .para-item.selected { background: #15803d; color: #ffffff; border-color: #15803d; }
-  .note { font-size: 0.8rem; color: #6b7280; line-height: 1.4; margin-top: 8px; }
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{margin:0;padding:12px;background:#f4f7f5;color:#1a2e22;display:flex;justify-content:center}
+.card{width:100%;max-width:430px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.08);text-align:center}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.st{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:7px 4px}
+.v{font-size:1.1rem;font-weight:800;color:#14532d}
+.l{font-size:.62rem;font-weight:700;color:#166534;text-transform:uppercase}
+.tabs{display:flex;gap:5px;background:#eef2f0;padding:4px;border-radius:10px;margin-bottom:12px}
+.tab{flex:1;padding:8px 5px;border:none;border-radius:8px;font-weight:600;font-size:.84rem;cursor:pointer;background:0;color:#4b5563}
+.tab.gear{flex:0 0 40px;font-size:1rem}
+.tab.on{background:#15803d;color:#fff}
+.ttl{font-size:1.3rem;font-weight:700;margin-bottom:10px;color:#14532d}
+.tap{width:160px;height:160px;border-radius:50%;border:none;background:#15803d;color:#fff;font-size:2.5rem;font-weight:700;cursor:pointer;box-shadow:0 5px 0 #14532d;margin:4px auto 12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tap:active{transform:translateY(3px);box-shadow:0 2px 0 #14532d}
+.sub{font-size:.72rem;opacity:.9;margin-top:4px}
+.qr{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.qb{padding:7px 16px;border:1px solid #bbf7d0;border-radius:99px;background:#f0fdf4;color:#166534;font-weight:600;cursor:pointer}
+.row{display:flex;gap:8px;margin-bottom:10px}
+input,select{width:100%;padding:9px 11px;border:1px solid #d1d5db;border-radius:8px;font-size:.92rem}
+.btn{flex:1;padding:10px;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:.9rem}
+.red{background:#fee2e2;color:#991b1b}.teal{background:#0f766e;color:#fff}.grn{background:#15803d;color:#fff}
+.pg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:12px}
+.pb{padding:8px 2px;border:1px solid #d1d5db;border-radius:8px;background:#f9fafb;font-size:.8rem;font-weight:600;cursor:pointer}
+.pb.on{background:#15803d;color:#fff;border-color:#15803d}
+.note{font-size:.78rem;color:#6b7280;margin-top:6px}
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="summary-grid">
-      <div class="stat-box"><div class="stat-val" id="totAstagh">0</div><div class="stat-lbl">Astaghfirullah</div></div>
-      <div class="stat-box"><div class="stat-val" id="totDarood">0</div><div class="stat-lbl">Darood</div></div>
-      <div class="stat-box"><div class="stat-val" id="totKalma">0</div><div class="stat-lbl">Kalma</div></div>
-      <div class="stat-box"><div class="stat-val" id="totYasin">0</div><div class="stat-lbl">Surah Yasin</div></div>
-      <div class="stat-box"><div class="stat-val" id="totParas">0 / 30</div><div class="stat-lbl">Quran Paras</div></div>
-      <div class="stat-box"><div class="stat-val" id="totAll">0</div><div class="stat-lbl">All Dhikr</div></div>
+<div class="card">
+  <div class="g3">
+    <div class="st"><div class="v" id="t1">0</div><div class="l">Astaghfirullah</div></div>
+    <div class="st"><div class="v" id="t2">0</div><div class="l">Darood</div></div>
+    <div class="st"><div class="v" id="t3">0</div><div class="l">Kalma</div></div>
+    <div class="st"><div class="v" id="t4">0</div><div class="l">Surah Yasin</div></div>
+    <div class="st"><div class="v" id="t5">0 / 30</div><div class="l">Quran Paras</div></div>
+    <div class="st"><div class="v" id="t6">0</div><div class="l">All Dhikr</div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab on" id="b1" onclick="tab(1)">Tasbih & Yasin</button>
+    <button class="tab" id="b2" onclick="tab(2)">Quran Para (1–30)</button>
+    <button class="tab gear" id="b3" onclick="tab(3)">&#9881;</button>
+  </div>
+  <div id="nrow" class="row"><input id="uname" placeholder="Enter your name" oninput="ls('u',this.value)" /></div>
+  <div id="sec1">
+    <div class="ttl" id="dtitle">Astaghfirullah</div>
+    <button class="tap" onclick="add(1)"><span id="num">0</span><span class="sub">TAP TO COUNT</span></button>
+    <div class="qr"><button class="qb" onclick="add(33)">+33</button><button class="qb" onclick="add(100)">+100</button></div>
+    <div class="row">
+      <select id="dsel" onchange="chgD()">
+        <option value="Astaghfirullah">Astaghfirullah</option>
+        <option value="Darood Sharif">Darood Sharif</option>
+        <option value="Kalma">Kalma</option>
+        <option value="Surah Yasin">Surah Yasin</option>
+        <option value="Custom">Custom Dhikr...</option>
+      </select>
     </div>
-
-    <div class="tabs">
-      <button class="tab active" id="tabTasbih" type="button" onclick="switchTab('tasbih')">Tasbih & Yasin</button>
-      <button class="tab" id="tabQuran" type="button" onclick="switchTab('quran')">Quran Para (1–30)</button>
-      <button class="tab settings-tab" id="tabSettings" type="button" onclick="switchTab('settings')" title="Google Links Settings">⚙️</button>
+    <div class="row" id="crow" style="display:none"><input id="cdhikr" placeholder="Type custom dhikr" oninput="updT()" /></div>
+    <div class="row"><button class="btn red" onclick="rst()">Reset</button><button class="btn teal" onclick="sendT()">Send Count</button></div>
+  </div>
+  <div id="sec2" style="display:none">
+    <div class="ttl" id="ptitle">Select a Para (1–30)</div>
+    <div class="pg" id="pgrid"></div>
+    <div class="row">
+      <select id="pstat">
+        <option value="Reading (Claimed)">Status: Reading (Claimed)</option>
+        <option value="Completed">Status: Completed</option>
+      </select>
     </div>
-
-    <div id="nameRow" class="row">
-      <input type="text" id="nameInput" placeholder="Enter your name" oninput="saveName()" />
-    </div>
-
-    <!-- TASBIH & YASIN TAB -->
-    <div id="tasbihSection">
-      <div class="dhikr" id="dhikrTitle">Astaghfirullah</div>
-      <button class="tap-btn" type="button" onclick="addCount(1)">
-        <span id="countNum">0</span>
-        <span class="tap-sub">TAP TO COUNT</span>
-      </button>
-      <div class="quick-row">
-        <button class="btn-quick" type="button" onclick="addCount(33)">+33</button>
-        <button class="btn-quick" type="button" onclick="addCount(100)">+100</button>
-      </div>
-      <div class="row">
-        <select id="dhikrSelect" onchange="changeDhikr()">
-          <option value="Astaghfirullah">Astaghfirullah</option>
-          <option value="Darood Sharif">Darood Sharif</option>
-          <option value="Kalma">Kalma</option>
-          <option value="Surah Yasin">Surah Yasin</option>
-          <option value="Custom">Custom Dhikr...</option>
-        </select>
-      </div>
-      <div class="row" id="customDhikrRow" style="display: none;">
-        <input type="text" id="customDhikrInput" placeholder="Type custom dhikr name" oninput="updateTitle()" />
-      </div>
-      <div class="row">
-        <button class="btn btn-reset" type="button" onclick="resetCount()">Reset</button>
-        <button class="btn btn-send" type="button" onclick="sendTasbih()">Send Count</button>
-      </div>
-    </div>
-
-    <!-- QURAN PARA TAB -->
-    <div id="quranSection" style="display: none;">
-      <div class="dhikr" id="selectedParaTitle">Select a Para (1–30)</div>
-      <div class="para-grid" id="paraGrid">
-        <button type="button" class="para-item" onclick="pickPara(1, this)">P1</button>
-        <button type="button" class="para-item" onclick="pickPara(2, this)">P2</button>
-        <button type="button" class="para-item" onclick="pickPara(3, this)">P3</button>
-        <button type="button" class="para-item" onclick="pickPara(4, this)">P4</button>
-        <button type="button" class="para-item" onclick="pickPara(5, this)">P5</button>
-        <button type="button" class="para-item" onclick="pickPara(6, this)">P6</button>
-        <button type="button" class="para-item" onclick="pickPara(7, this)">P7</button>
-        <button type="button" class="para-item" onclick="pickPara(8, this)">P8</button>
-        <button type="button" class="para-item" onclick="pickPara(9, this)">P9</button>
-        <button type="button" class="para-item" onclick="pickPara(10, this)">P10</button>
-        <button type="button" class="para-item" onclick="pickPara(11, this)">P11</button>
-        <button type="button" class="para-item" onclick="pickPara(12, this)">P12</button>
-        <button type="button" class="para-item" onclick="pickPara(13, this)">P13</button>
-        <button type="button" class="para-item" onclick="pickPara(14, this)">P14</button>
-        <button type="button" class="para-item" onclick="pickPara(15, this)">P15</button>
-        <button type="button" class="para-item" onclick="pickPara(16, this)">P16</button>
-        <button type="button" class="para-item" onclick="pickPara(17, this)">P17</button>
-        <button type="button" class="para-item" onclick="pickPara(18, this)">P18</button>
-        <button type="button" class="para-item" onclick="pickPara(19, this)">P19</button>
-        <button type="button" class="para-item" onclick="pickPara(20, this)">P20</button>
-        <button type="button" class="para-item" onclick="pickPara(21, this)">P21</button>
-        <button type="button" class="para-item" onclick="pickPara(22, this)">P22</button>
-        <button type="button" class="para-item" onclick="pickPara(23, this)">P23</button>
-        <button type="button" class="para-item" onclick="pickPara(24, this)">P24</button>
-        <button type="button" class="para-item" onclick="pickPara(25, this)">P25</button>
-        <button type="button" class="para-item" onclick="pickPara(26, this)">P26</button>
-        <button type="button" class="para-item" onclick="pickPara(27, this)">P27</button>
-        <button type="button" class="para-item" onclick="pickPara(28, this)">P28</button>
-        <button type="button" class="para-item" onclick="pickPara(29, this)">P29</button>
-        <button type="button" class="para-item" onclick="pickPara(30, this)">P30</button>
-      </div>
-      <div class="row">
-        <select id="paraStatusSelect">
-          <option value="Reading (Claimed)">Status: Reading (Claimed)</option>
-          <option value="Completed">Status: Completed</option>
-        </select>
-      </div>
-      <div class="row">
-        <button class="btn btn-send" type="button" onclick="sendPara()">Submit Para to Google Form</button>
-      </div>
-    </div>
-
-    <!-- SETTINGS TAB -->
-    <div id="settingsSection" style="display: none;">
-      <div class="dhikr">Google Links Setup</div>
-      <div class="field-group">
-        <label class="field-label" for="formUrlInput">1. Pre-filled Google Form URL</label>
-        <input type="url" id="formUrlInput" placeholder="https://google.com..." />
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="csvUrlInput">2. Published Google Sheet CSV URL</label>
-var count = 0;
-var selectedPara = "";
-var DEFAULT_FORM_URL = "";
-var DEFAULT_CSV_URL = "";
-(function checkUrlParams() {
-try {
-var params = new URLSearchParams(window.location.search);
-if (params.get("form")) localStorage.setItem("tasbihFormUrl", params.get("form"));
-if (params.get("csv")) localStorage.setItem("tasbihCsvUrl", params.get("csv"));
-} catch (e) {}
+    <div class="row"><button class="btn teal" onclick="sendP()">Submit Para to Google Form</button></div>
+  </div>
+  <div id="sec3" style="display:none">
+    <div class="ttl">Google Links Setup</div>
+    <div class="row"><input id="furl" placeholder="1. Pre-filled Google Form URL" /></div>
+    <div class="row"><input id="curl" placeholder="2. Published Google Sheet CSV URL" /></div>
+    <div class="row"><button class="btn red" onclick="clrL()">Clear</button><button class="btn teal" onclick="savL()">Save & Refresh</button></div>
+    <div class="row"><button class="btn grn" onclick="shrL()">Copy WhatsApp Share Link</button></div>
+  </div>
+  <div class="note" id="msg">Enter your name above, then tap the green circle to count.</div>
+</div>
+<script>
+var c=0,para="";
+function ls(k,v){try{return v===undefined?(localStorage.getItem(k)||""):localStorage.setItem(k,v)}catch(e){return""}}
+function el(i){return document.getElementById(i)}
+(function(){
+  var p=new URLSearchParams(location.search);
+  if(p.get("form"))ls("f",p.get("form"));
+  if(p.get("csv"))ls("c",p.get("csv"));
+  el("uname").value=ls("u");
+  var g=el("pgrid");
+  for(var i=1;i<=30;i++){
+    var b=document.createElement("button");b.className="pb";b.innerText="P"+i;
+    b.onclick=(function(n,btn){return function(){
+      for(var j=0;j<g.children.length;j++)g.children[j].className="pb";
+      btn.className="pb on";para="Quran Para "+n;el("ptitle").innerText=para;
+    }})(i,b);
+    g.appendChild(b);
+  }
 })();
-function getFormUrl() {
-try { return (localStorage.getItem("tasbihFormUrl") || DEFAULT_FORM_URL).trim(); } catch (e) { return DEFAULT_FORM_URL; }
+function add(n){c+=n;el("num").innerText=c}
+function rst(){c=0;el("num").innerText=0;el("msg").innerText="Reset to 0."}
+function getD(){return el("dsel").value==="Custom"?(el("cdhikr").value.trim()||"Custom Dhikr"):el("dsel").value}
+function updT(){el("dtitle").innerText=getD()}
+function chgD(){el("crow").style.display=el("dsel").value==="Custom"?"flex":"none";updT()}
+function tab(n){
+  for(var i=1;i<=3;i++){el("sec"+i).style.display=i===n?"block":"none";el("b"+i).className=(i===3?"tab gear":"tab")+(i===n?" on":"")}
+  el("nrow").style.display=n===3?"none":"flex";
+  if(n===3){el("furl").value=ls("f");el("curl").value=ls("c")}
 }
-function getCsvUrl() {
-try { return (localStorage.getItem("tasbihCsvUrl") || DEFAULT_CSV_URL).trim(); } catch (e) { return DEFAULT_CSV_URL; }
+function savL(){ls("f",el("furl").value.trim());ls("c",el("curl").value.trim());load();tab(1);el("msg").innerText="Links saved!"}
+function clrL(){el("furl").value="";el("curl").value="";ls("f","");ls("c","");el("msg").innerText="Cleared."}
+function shrL(){
+  var f=el("furl").value.trim(),csv=el("curl").value.trim();
+  if(!f&&!csv){el("msg").innerText="Paste links first.";return}
+  var u=location.origin+location.pathname+"?form="+encodeURIComponent(f)+"&csv="+encodeURIComponent(csv);
+  if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){el("msg").innerText="WhatsApp link copied!"});
+  else prompt("Copy link:",u);
 }
-function addCount(n) {
-count = count + n;
-document.getElementById("countNum").innerText = count;
+function send(t,cnt,st){
+  var nm=el("uname").value.trim(),f=ls("f");
+  if(!nm){el("msg").innerText="Enter your name first.";return}
+  if(!f){el("msg").innerText="Tap gear icon to paste Form URL first.";return}
+  window.open(f.replace("TESTNAME",encodeURIComponent(nm)).replace("TESTDHIKR",encodeURIComponent(t)).replace("999",cnt).replace("TESTSTATUS",encodeURIComponent(st)),"_blank");
 }
-function resetCount() {
-count = 0;
-document.getElementById("countNum").innerText = 0;
-document.getElementById("statusMsg").innerText = "Counter reset to 0.";
+function sendT(){if(c<=0){el("msg").innerText="Tap counter first.";return}send(getD(),c,"Tasbih")}
+function sendP(){if(!para){el("msg").innerText="Select a Para first.";return}send(para,1,el("pstat").value)}
+function load(){
+  var csv=ls("c");if(!csv)return;
+  fetch(csv).then(function(r){return r.text()}).then(function(txt){
+    var rows=txt.trim().split("\n").slice(1),a=0,d=0,k=0,y=0,tot=0,ps={};
+    for(var i=0;i<rows.length;i++){
+      var col=rows[i].split(","),t=(col[2]||"").replace(/"/g,"").trim().toLowerCase(),n=parseInt((col[3]||"0").replace(/"/g,""),10)||0,s=(col[4]||"").replace(/"/g,"").trim().toLowerCase();
+      if(s==="tasbih"){
+        tot+=n;
+        if(t.indexOf("astagh")!==-1)a+=n;
+        else if(t.indexOf("darood")!==-1||t.indexOf("durood")!==-1)d+=n;
+        else if(t.indexOf("kalma")!==-1)k+=n;
+        else if(t.indexOf("yasin")!==-1)y+=n;
+      }else if(t.indexOf("quran para")===0&&s.indexOf("completed")!==-1)ps[t]=1;
+    }
+    el("t1").innerText=a.toLocaleString();el("t2").innerText=d.toLocaleString();el("t3").innerText=k.toLocaleString();
+    el("t4").innerText=y.toLocaleString();el("t5").innerText=Object.keys(ps).length+" / 30";el("t6").innerText=tot.toLocaleString();
+  }).catch(function(){});
 }
-function changeDhikr() {
-var val = document.getElementById("dhikrSelect").value;
-document.getElementById("customDhikrRow").style.display = (val === "Custom") ? "flex" : "none";
-updateTitle();
-}
-function getSelectedDhikr() {
-var val = document.getElementById("dhikrSelect").value;
-if (val === "Custom") {
-return document.getElementById("customDhikrInput").value.trim() || "Custom Dhikr";
-}
-return val;
-}
-function updateTitle() {
-document.getElementById("dhikrTitle").innerText = getSelectedDhikr();
-}
-function pickPara(num, btnEl) {
-var all = document.querySelectorAll(".para-item");
-for (var i = 0; i < all.length; i++) {
-all[i].className = "para-item";
-}
-btnEl.className = "para-item selected";
-selectedPara = "Quran Para " + num;
-document.getElementById("selectedParaTitle").innerText = selectedPara;
-}
-function switchTab(tab) {
-document.getElementById("tabTasbih").className = (tab === "tasbih") ? "tab active" : "tab";
-document.getElementById("tabQuran").className = (tab === "quran") ? "tab active" : "tab";
-document.getElementById("tabSettings").className = (tab === "settings") ? "tab settings-tab active" : "tab settings-tab";
-document.getElementById("tasbihSection").style.display = (tab === "tasbih") ? "block" : "none";
-document.getElementById("quranSection").style.display = (tab === "quran") ? "block" : "none";
-document.getElementById("settingsSection").style.display = (tab === "settings") ? "block" : "none";
-document.getElementById("nameRow").style.display = (tab === "settings") ? "none" : "flex";
-if (tab === "settings") {
-document.getElementById("formUrlInput").value = getFormUrl();
-document.getElementById("csvUrlInput").value = getCsvUrl();
-document.getElementById("statusMsg").innerText = "Paste your Form & CSV links, save, then copy the share link for WhatsApp.";
-} else {
-document.getElementById("statusMsg").innerText = "Enter your name above, then log your Tasbih or Quran Para.";
-}
-}
-function saveLinks() {
-var fUrl = document.getElementById("formUrlInput").value.trim();
-var cUrl = document.getElementById("csvUrlInput").value.trim();
-try {
-localStorage.setItem("tasbihFormUrl", fUrl);
-localStorage.setItem("tasbihCsvUrl", cUrl);
-} catch (e) {}
-loadLiveTotals();
-switchTab("tasbih");
-document.getElementById("statusMsg").innerText = "Google links saved! Live totals updated.";
-}
-function clearLinks() {
-document.getElementById("formUrlInput").value = "";
-document.getElementById("csvUrlInput").value = "";
-try {
-localStorage.removeItem("tasbihFormUrl");
-localStorage.removeItem("tasbihCsvUrl");
-} catch (e) {}
-document.getElementById("statusMsg").innerText = "Saved links cleared.";
-}
-function copyShareLink() {
-var fUrl = document.getElementById("formUrlInput").value.trim();
-var cUrl = document.getElementById("csvUrlInput").value.trim();
-if (!fUrl && !cUrl) {
-document.getElementById("statusMsg").innerText = "Paste at least one Google link above first.";
-return;
-}
-var base = window.location.origin + window.location.pathname;
-var shareUrl = base + "?form=" + encodeURIComponent(fUrl) + "&csv=" + encodeURIComponent(cUrl);
-if (navigator.clipboard) {
-navigator.clipboard.writeText(shareUrl).then(function () {
-document.getElementById("statusMsg").innerText = "Pre-configured link copied! Paste it directly in your WhatsApp group.";
-});
-} else {
-prompt("Copy this link for your WhatsApp group:", shareUrl);
-}
-}
-function saveName() {
-try { localStorage.setItem("tasbihUserName", document.getElementById("nameInput").value); } catch (e) {}
-}
-try {
-var saved = localStorage.getItem("tasbihUserName");
-if (saved) document.getElementById("nameInput").value = saved;
-} catch (e) {}
-function submitToGoogleForm(topic, countVal, statusVal) {
-var rawName = document.getElementById("nameInput").value.trim();
-var msg = document.getElementById("statusMsg");
-var formUrl = getFormUrl();
-if (!rawName) {
-msg.innerText = "Please enter your name first.";
-document.getElementById("nameInput").focus();
-return;
-}
-if (!formUrl) {
-msg.innerText = "Tap the ⚙️ icon above to paste your Google Form link first.";
-return;
-}
-var finalUrl = formUrl
-.replace("TESTNAME", encodeURIComponent(rawName))
-.replace("TESTDHIKR", encodeURIComponent(topic))
-.replace("999", encodeURIComponent(String(countVal)))
-.replace("TESTSTATUS", encodeURIComponent(statusVal));
-window.open(finalUrl, "_blank");
-}
-function sendTasbih() {
-if (count <= 0) {
-document.getElementById("statusMsg").innerText = "Tap the counter first before sending.";
-return;
-}
-submitToGoogleForm(getSelectedDhikr(), count, "Tasbih");
-}
-function sendPara() {
-if (!selectedPara) {
-document.getElementById("statusMsg").innerText = "Please select a Para (P1–P30) first.";
-return;
-}
-submitToGoogleForm(selectedPara, 1, document.getElementById("paraStatusSelect").value);
-}
-function loadLiveTotals() {
-var csvUrl = getCsvUrl();
-if (!csvUrl) return;
-fetch(csvUrl)
-.then(function (res) { return res.text(); })
-.then(function (text) {
-var rows = text.trim().split("\n").slice(1);
-var astagh = 0, darood = 0, kalma = 0, yasin = 0, allDhikr = 0;
-var completedParas = {};
-for (var i = 0; i < rows.length; i++) {
-var cols = rows[i].split(",");
-var topic = (cols[2] || "").replace(/"/g, "").trim().toLowerCase();
-var num = parseInt((cols[3] || "0").replace(/"/g, "").trim(), 10) || 0;
-var status = (cols[4] || "").replace(/"/g, "").trim().toLowerCase();
-if (status === "tasbih") {
-allDhikr += num;
-if (topic.indexOf("astagh") !== -1) astagh += num;
-else if (topic.indexOf("darood") !== -1 || topic.indexOf("durood") !== -1) darood += num;
-else if (topic.indexOf("kalma") !== -1) kalma += num;
-else if (topic.indexOf("yasin") !== -1) yasin += num;
-} else if (topic.indexOf("quran para") === 0 && status.indexOf("completed") !== -1) {
-completedParas[topic] = true;
-}
-}
-document.getElementById("totAstagh").innerText = astagh.toLocaleString();
-document.getElementById("totDarood").innerText = darood.toLocaleString();
-document.getElementById("totKalma").innerText = kalma.toLocaleString();
-document.getElementById("totYasin").innerText = yasin.toLocaleString();
-document.getElementById("totParas").innerText = Object.keys(completedParas).length + " / 30";
-document.getElementById("totAll").innerText = allDhikr.toLocaleString();
-})
-.catch(function () {});
-}
-loadLiveTotals();
+load();
+</script>
+</body>
+</html>
