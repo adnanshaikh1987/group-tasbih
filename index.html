@@ -41,7 +41,7 @@ body{margin:0;padding:12px;background:#042f2e;background-image:radial-gradient(#
 .qb{padding:6px 16px;border:1px solid #fcd34d;border-radius:999px;background:#fffbeb;color:#92400e;font-weight:700;font-size:.82rem;cursor:pointer}
 .row{display:flex;gap:8px;margin-bottom:9px}
 input{width:100%;padding:9px 10px;border:1px solid #d6d3d1;border-radius:8px;font-size:.9rem;background:#fff}
-.btn{flex:1;padding:10px;border:0;border-radius:10px;font-weight:700;cursor:pointer;font-size:.86rem}
+.btn{flex:1;padding:10px 6px;border:0;border-radius:10px;font-weight:700;cursor:pointer;font-size:.82rem}
 .red{background:#fee2e2;color:#991b1b}.teal{background:#047857;color:#fff}.amb{background:#d97706;color:#fff}.dred{background:#b91c1c;color:#fff}
 .ttl{font-size:1.15rem;font-weight:800;margin-bottom:4px;color:#064e3b}
 .sub-info{font-size:.78rem;color:#b45309;font-weight:700;min-height:18px;margin-bottom:6px}
@@ -116,7 +116,7 @@ input{width:100%;padding:9px 10px;border:1px solid #d6d3d1;border-radius:8px;fon
     <div class="sub-info" id="pwho"></div>
     <div class="pg" id="pgrid"></div>
     <div class="legend"><span><i class="dot" style="background:#fff;border:1px solid #d6d3d1"></i>Free</span><span><i class="dot" style="background:#fef3c7;border:1px solid #f59e0b"></i>Claimed</span><span><i class="dot" style="background:#d1fae5;border:1px solid #10b981"></i>Completed</span></div>
-    <div class="row"><button class="btn amb" type="button" onclick="sendP('Reading (Claimed)')">Claim (Reading)</button><button class="btn teal" type="button" onclick="sendP('Completed')">Completed</button></div>
+    <div class="row"><button class="btn amb" type="button" onclick="sendP('Reading (Claimed)')">Claim</button><button class="btn teal" type="button" onclick="sendP('Completed')">Completed</button><button class="btn red" type="button" onclick="remP()">Remove</button></div>
   </div>
   <div id="sec3" style="display:none">
     <div class="ttl">All Group Activity</div>
@@ -128,7 +128,7 @@ input{width:100%;padding:9px 10px;border:1px solid #d6d3d1;border-radius:8px;fon
     <div class="row"><button class="btn dred" type="button" onclick="resetAll()">Archive & Reset All Counts</button></div>
   </div>
   <div class="note"><span class="spin" id="spn"></span><span id="msg">Enter your name above, then tap the emerald bead.</span></div>
-  <div class="ded">Made for Isaale Sawaab of all marhoomeen.</div>
+  <div class="ded">Made for Isaale Sawaab of all Marhoomeen.</div>
   <div class="act-wrap" id="actwrap">
     <div class="act-hdr">
       <span>Recent Activities</span>
@@ -142,7 +142,7 @@ var BUILTIN_API="https://script.google.com/macros/s/AKfycbxy4-1nlEmXy5SE36AGvBZA
 var AR_MAP={
   "Astaghfirullah":"أَسْتَغْفِرُ اللّٰهَ رَبِّيْ مِنْ كُلِّ ذَنْبٍ وَأَتُوْبُ إِلَيْهِ",
   "Darood Sharif":"اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَّعَلٰى آلِ مُحَمَّدٍ وَّبَارِكْ وَسَلِّمْ",
-  "Kalma":"لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُولُ اللّٰهِ ",
+  "Kalma":"لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُولُ اللّٰهِ",
   "Surah Yasin":"سُورَةُ يٰسٓ"
 };
 var c=0,curD="Astaghfirullah",selNum=0,paraMap=new Object(),logs=new Array(),pendingCb=null;
@@ -228,7 +228,35 @@ function send(t,cnt,st,cb){
   callApi("&name="+encodeURIComponent(nm)+"&topic="+encodeURIComponent(t)+"&count="+cnt+"&status="+encodeURIComponent(st),false);
 }
 function sendT(){if(c<=0){setStat("Tap counter first.",false);return}send(getD(),c,"Tasbih",function(){c=0;el("num").innerText=0;updRing()})}
-function sendP(st){if(!selNum){setStat("Select a Para first.",false);return}send("Quran Para "+selNum,1,st,function(){var x=paraMap[String(selNum)];if(x)el("pwho").innerText=x.done?"Completed by "+x.who:"Claimed by "+x.who})}
+function sendP(st){
+  if(!selNum){setStat("Select a Para first.",false);return}
+  var nm=el("uname").value.trim();
+  if(!nm){setStat("Enter your name first.",false);return}
+  var inf=paraMap[String(selNum)];
+  if(inf&&inf.who.toLowerCase()!==nm.toLowerCase()){
+    setStat("Para "+selNum+" is already "+(inf.done?"completed":"claimed")+" by "+inf.who+".",false);
+    return;
+  }
+  send("Quran Para "+selNum,1,st,function(){
+    var x=paraMap[String(selNum)];
+    if(x)el("pwho").innerText=x.done?"Completed by "+x.who:"Claimed by "+x.who;
+  });
+}
+function remP(){
+  if(!selNum){setStat("Select a Para first.",false);return}
+  var inf=paraMap[String(selNum)];
+  if(!inf){setStat("This Para is already free.",false);return}
+  var me=el("uname").value.trim();
+  if(!me){setStat("Enter your name first.",false);return}
+  if(inf.who.toLowerCase()!==me.toLowerCase()){
+    setStat("Only "+inf.who+" can remove Para "+selNum+".",false);
+    return;
+  }
+  if(!confirm("Remove your entry for Quran Para "+selNum+" and make it free again?"))return;
+  setStat("Removing Para "+selNum+"...",true);
+  pendingCb=function(){vib(40);el("pwho").innerText="Available to claim";setStat("Para "+selNum+" is now free!",false)};
+  callApi("&action=unclaim&topic="+encodeURIComponent("Quran Para "+selNum),false);
+}
 function delEntry(rowNum){
   if(!confirm("Delete this entry from the Google Sheet?"))return;
   setStat("Deleting...",true);
@@ -247,4 +275,3 @@ callApi("",false);
 </body>
 </html>
 
-  
