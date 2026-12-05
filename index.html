@@ -15,7 +15,8 @@ body{margin:0;padding:10px;background:#f4f7f5;color:#1a2e22;display:flex;justify
 .tab{flex:1;padding:8px 3px;border:0;border-radius:8px;font-weight:600;font-size:.82rem;cursor:pointer;background:0;color:#4b5563}
 .tab.gear{flex:0 0 38px;font-size:.95rem}.tab.on{background:#15803d;color:#fff}
 .hl-box{background:#dcfce7;border:2px solid #16a34a;border-radius:10px;padding:6px 8px;margin-bottom:10px}
-.hl-sel{width:100%;border:0;background:transparent;color:#14532d;font-weight:800;font-size:1.05rem;text-align:center;outline:none;cursor:pointer}
+.ar-txt{font-size:1.3rem;font-weight:700;color:#14532d;margin-bottom:2px;direction:rtl;line-height:1.4}
+.hl-sel{width:100%;border:0;background:transparent;color:#14532d;font-weight:800;font-size:1.02rem;text-align:center;outline:none;cursor:pointer}
 .ttl{font-size:1.15rem;font-weight:700;margin-bottom:4px;color:#14532d}
 .sub-info{font-size:.78rem;color:#b45309;font-weight:600;min-height:18px;margin-bottom:6px}
 .tap{width:145px;height:145px;border-radius:50%;border:0;background:#15803d;color:#fff;font-size:2.3rem;font-weight:700;cursor:pointer;box-shadow:0 5px 0 #14532d;margin:4px auto 10px;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -60,6 +61,7 @@ input{width:100%;padding:9px 10px;border:1px solid #d1d5db;border-radius:8px;fon
   <div id="nrow" class="row"><input id="uname" placeholder="Enter your name" oninput="ls('u',this.value)"></div>
   <div id="sec1">
     <div class="hl-box">
+      <div class="ar-txt" id="artxt">أَسْتَغْفِرُ اللّٰهَ</div>
       <select class="hl-sel" id="dsel" onchange="chgD()">
         <option value="Astaghfirullah">Astaghfirullah</option>
         <option value="Darood Sharif">Darood Sharif</option>
@@ -73,7 +75,7 @@ input{width:100%;padding:9px 10px;border:1px solid #d1d5db;border-radius:8px;fon
     <div class="qr"><button class="qb" type="button" onclick="add(33)">+33</button><button class="qb" type="button" onclick="add(100)">+100</button></div>
     <div class="row"><button class="btn red" type="button" onclick="rst()">Reset</button><button class="btn teal" type="button" onclick="sendT()">Send Count</button></div>
   </div>
-  <div id="sec2" style="display:none">
+    <div id="sec2" style="display:none">
     <div class="ttl" id="ptitle">Select a Para (1–30)</div>
     <div class="sub-info" id="pwho"></div>
     <div class="pg" id="pgrid"></div>
@@ -93,18 +95,20 @@ input{width:100%;padding:9px 10px;border:1px solid #d1d5db;border-radius:8px;fon
   <div class="ded">Made by Adnan for Isaale Sawab of all Marhoomeen</div>
 </div>
 <script>
-var BUILTIN_API="https://script.google.com/macros/s/AKfycbxy4-1nlEmXy5SE36AGvBZAFcD-qLw2SRFfL02hKOduzIJz9iQ0ctipWA2HWVkRYQ9v/exec";
+var BUILTIN_API="PASTE_YOUR_WEB_APP_URL_HERE";
+var AR_MAP={"Astaghfirullah":"أَسْتَغْفِرُ اللّٰهَ","Darood Sharif":"اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ","Kalma":"لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُولُ اللّٰهِ","Surah Yasin":"سُورَةُ يٰسٓ"};
 var c=0,selNum=0,paraMap=new Object(),logs=new Array(),pendingCb=null;
 function ls(k,v){try{return v===undefined?(localStorage.getItem(k)||""):localStorage.setItem(k,v)}catch(e){return""}}
 function el(i){return document.getElementById(i)}
 function getApi(){var s=ls("f");return s?s:(BUILTIN_API.indexOf("PASTE_YOUR")===-1?BUILTIN_API:"")}
 function setStat(txt,busy){el("msg").innerText=txt;el("spn").style.display=busy?"inline-block":"none"}
+function vib(ms){try{if(navigator.vibrate)navigator.vibrate(ms||25)}catch(e){}}
 function renderGrid(){
   var g=el("pgrid");
   if(!g.children.length){
     for(var i=1;i<=30;i++){
       var b=document.createElement("button");b.type="button";b.innerText="P"+i;
-      b.onclick=(function(n){return function(){selNum=n;el("ptitle").innerText="Quran Para "+n;var x=paraMap[String(n)];el("pwho").innerText=x?(x.done?"Completed by "+x.who:"Claimed by "+x.who):"Available to claim";renderGrid()}})(i);
+      b.onclick=(function(n){return function(){vib(15);selNum=n;el("ptitle").innerText="Quran Para "+n;var x=paraMap[String(n)];el("pwho").innerText=x?(x.done?"Completed by "+x.who:"Claimed by "+x.who):"Available to claim";renderGrid()}})(i);
       g.appendChild(b);
     }
   }
@@ -116,10 +120,14 @@ function renderLogs(){
   box.innerHTML=h;
 }
 (function(){el("uname").value=ls("u");renderGrid()})();
-function add(n){c+=n;el("num").innerText=c}
-function rst(){c=0;el("num").innerText=0;setStat("Reset to 0.",false)}
+function add(n){vib(25);c+=n;el("num").innerText=c}
+function rst(){vib(40);c=0;el("num").innerText=0;setStat("Reset to 0.",false)}
 function getD(){return el("dsel").value==="Custom"?(el("cdhikr").value.trim()||"Custom Dhikr"):el("dsel").value}
-function chgD(){el("crow").style.display=el("dsel").value==="Custom"?"flex":"none"}
+function chgD(){
+  var v=el("dsel").value;
+  el("crow").style.display=v==="Custom"?"flex":"none";
+  el("artxt").innerText=AR_MAP[v]||"بِسْمِ اللّٰهِ";
+}
 function tab(n){
   for(var i=1;i<=3;i++){el("sec"+i).style.display=i===n?"block":"none";el("b"+i).className=(i===3?"tab gear":"tab")+(i===n?" on":"")}
   el("nrow").style.display=n===3?"none":"flex";
@@ -142,7 +150,7 @@ function callApi(qs,spin){
 function send(t,cnt,st,cb){
   var nm=el("uname").value.trim(),api=getApi();
   if(!nm){setStat("Enter your name first.",false);return}if(!api){setStat("Set BUILTIN_API in code first.",false);return}
-  setStat("Saving...",true);pendingCb=function(){setStat("Saved & totals updated!",false);if(cb)cb()};
+  setStat("Saving...",true);pendingCb=function(){vib([30,40,30]);setStat("Saved & totals updated!",false);if(cb)cb()};
   callApi("&name="+encodeURIComponent(nm)+"&topic="+encodeURIComponent(t)+"&count="+cnt+"&status="+encodeURIComponent(st),false);
 }
 function sendT(){if(c<=0){setStat("Tap counter first.",false);return}send(getD(),c,"Tasbih",function(){c=0;el("num").innerText=0})}
@@ -158,3 +166,4 @@ callApi("",false);
 </script>
 </body>
 </html>
+
