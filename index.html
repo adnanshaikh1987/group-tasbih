@@ -169,13 +169,23 @@ function onApiResp(d){
 }
 function callApi(qs,spin){
   var api=getApi();if(!api)return;if(spin)setStat("Refreshing...",true);
-  var url=api+(api.indexOf("?")>-1?"&":"?")+"t="+Date.now()+qs;
-  fetch(url,{method:"GET",redirect:"follow"})
-    .then(function(r){return r.json();})
-    .then(function(d){onApiResp(d);})
-    .catch(function(){
-      setStat("Network blocked or slow. Please retry.",false);
-    });
+  var old=el("jsonp");if(old)old.remove();
+  var done=false;
+  var timer=setTimeout(function(){
+    if(!done){done=true;setStat("Slow connection. Tap Refresh to retry.",false);}
+  },10000);
+  var origResp=window.onApiResp;
+  window.onApiResp=function(d){
+    if(!done){done=true;clearTimeout(timer);origResp(d);}
+  };
+  var s=document.createElement("script");
+  s.id="jsonp";
+  s.src=api+(api.indexOf("?")>-1?"&":"?")+"callback=onApiResp"+qs+"&t="+Date.now();
+  s.onerror=function(){
+    if(!done){done=true;clearTimeout(timer);setStat("Blocked by browser. Open in Chrome/Safari.",false);}
+  };
+  document.body.appendChild(s);
+}
 }
 function send(t,cnt,st,cb){
   var nm=el("uname").value.trim(),api=getApi();
