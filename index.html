@@ -39,7 +39,7 @@ input{width:100%;padding:9px 10px;border:1px solid #d6d3d1;border-radius:8px;fon
 .pb.on{background:#064e3b!important;color:#fef3c7!important;border-color:#d97706!important}
 .legend{display:flex;justify-content:center;gap:12px;font-size:.7rem;color:#57534e;margin-bottom:9px;font-weight:600}
 .dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:middle}
-.logbox{max-height:170px;overflow-y:auto;text-align:left;border:1px solid #e7e5e4;border-radius:10px;padding:6px;margin-bottom:9px;background:#fafaf9}
+.logbox{max-height:160px;overflow-y:auto;text-align:left;border:1px solid #e7e5e4;border-radius:10px;padding:6px;margin-bottom:9px;background:#fafaf9}
 .litem{display:flex;justify-content:space-between;padding:6px 8px;border-bottom:1px solid #e7e5e4;font-size:.78rem}
 .litem:last-child{border-bottom:0}.lwho{font-weight:700;color:#064e3b}.lval{font-weight:600;color:#b45309}
 .hr{border:0;border-top:1px solid #e7e5e4;margin:10px 0}
@@ -47,6 +47,9 @@ input{width:100%;padding:9px 10px;border:1px solid #d6d3d1;border-radius:8px;fon
 .spin{width:14px;height:14px;border:2.5px solid #fde68a;border-top-color:#d97706;border-radius:50%;animation:sp .7s linear infinite;display:none}
 @keyframes sp{to{transform:rotate(360deg)}}
 .ded{margin-top:10px;padding-top:8px;border-top:1px solid #e7e5e4;font-size:.82rem;font-weight:800;color:#064e3b;letter-spacing:.2px}
+.act-wrap{margin-top:12px;text-align:left;border-top:1px solid #e7e5e4;padding-top:10px}
+.act-hdr{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#b45309;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.act-btn{border:0;background:#fef3c7;color:#92400e;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:6px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -82,12 +85,11 @@ input{width:100%;padding:9px 10px;border:1px solid #d6d3d1;border-radius:8px;fon
     <div class="qr"><button class="qb" type="button" onclick="add(33)">+33</button><button class="qb" type="button" onclick="add(100)">+100</button></div>
     <div class="row"><button class="btn red" type="button" onclick="rst()">Reset</button><button class="btn teal" type="button" onclick="sendT()">Send Count</button></div>
   </div>
-
-    <div id="sec2" style="display:none">
+  <div id="sec2" style="display:none">
     <div class="ttl" id="ptitle">Select a Para (1–30)</div>
     <div class="sub-info" id="pwho"></div>
     <div class="pg" id="pgrid"></div>
-    <div class="legend"><span><i class="dot" style="background:#fafaf9;border:1px solid #d6d3d1"></i>Free</span><span><i class="dot" style="background:#fef3c7;border:1px solid #f59e0b"></i>Claimed</span><span><i class="dot" style="background:#d1fae5;border:1px solid #10b981"></i>Completed</span></div>
+    <div class="legend"><span><i class="dot" style="background:#fafaf9;border:1px solid #d6d3d1"></i>Free</span><span><i class="dot" style="background:#fef3c7;border:1px solid #f59e0b"></i>Claimed</span><span><i class="dot" style="background:#d1fae5;border-color:#10b981"></i>Completed</span></div>
     <div class="row"><button class="btn amb" type="button" onclick="sendP('Reading (Claimed)')">Claim (Reading)</button><button class="btn teal" type="button" onclick="sendP('Completed')">Completed</button></div>
   </div>
   <div id="sec3" style="display:none">
@@ -101,6 +103,13 @@ input{width:100%;padding:9px 10px;border:1px solid #d6d3d1;border-radius:8px;fon
   </div>
   <div class="note"><span class="spin" id="spn"></span><span id="msg">Enter your name above, then tap the emerald bead.</span></div>
   <div class="ded">Made by Adnan in a fond memory of all marhoomeen</div>
+  <div class="act-wrap" id="actwrap">
+    <div class="act-hdr">
+      <span>Recent Activities</span>
+      <button type="button" class="act-btn" onclick="callApi('',true)">Refresh</button>
+    </div>
+    <div class="logbox" id="mainlog" style="max-height:145px;margin-bottom:0"><div style="padding:10px;color:#78716c;font-size:.8rem">No entries yet.</div></div>
+  </div>
 </div>
 <script>
 var BUILTIN_API="PASTE_YOUR_WEB_APP_URL_HERE";
@@ -123,9 +132,17 @@ function renderGrid(){
   for(var j=1;j<=30;j++){var inf=paraMap[String(j)];g.children[j-1].className="pb"+(inf?(inf.done?" done":" claimed"):"")+(selNum===j?" on":"")}
 }
 function renderLogs(){
-  var box=el("loglist");if(!logs.length){box.innerHTML='<div style="padding:10px;color:#78716c;font-size:.8rem">No entries yet.</div>';return}
-  var h="";for(var i=0;i<logs.length;i++){var r=logs[i],det=r.status==="Tasbih"?(r.topic+" (+"+r.count+")"):(r.topic+" - "+r.status);h+='<div class="litem"><span class="lwho">'+r.who+'</span><span class="lval">'+det+'</span></div>'}
-  box.innerHTML=h;
+  var h="";
+  if(!logs.length){
+    h='<div style="padding:10px;color:#78716c;font-size:.8rem">No entries yet.</div>';
+  } else {
+    for(var i=0;i<logs.length;i++){
+      var r=logs[i],det=r.status==="Tasbih"?(r.topic+" (+"+r.count+")"):(r.topic+" - "+r.status);
+      h+='<div class="litem"><span class="lwho">'+r.who+'</span><span class="lval">'+det+'</span></div>';
+    }
+  }
+  if(el("loglist"))el("loglist").innerHTML=h;
+  if(el("mainlog"))el("mainlog").innerHTML=h;
 }
 (function(){el("uname").value=ls("u");renderGrid()})();
 function add(n){vib(25);c+=n;el("num").innerText=c}
@@ -139,6 +156,7 @@ function chgD(){
 function tab(n){
   for(var i=1;i<=3;i++){el("sec"+i).style.display=i===n?"block":"none";el("b"+i).className=(i===3?"tab gear":"tab")+(i===n?" on":"")}
   el("nrow").style.display=n===3?"none":"block";
+  el("actwrap").style.display=n===3?"none":"block";
   if(n===3){renderLogs();el("furl").value=getApi()}
 }
 function savL(){ls("f",el("furl").value.trim());callApi("",true);tab(1)}
@@ -151,9 +169,13 @@ function onApiResp(d){
 }
 function callApi(qs,spin){
   var api=getApi();if(!api)return;if(spin)setStat("Refreshing...",true);
-  var old=el("jsonp");if(old)old.remove();
-  var s=document.createElement("script");s.id="jsonp";s.src=api+(api.indexOf("?")>-1?"&":"?")+"callback=onApiResp"+qs+"&t="+Date.now();
-  s.onerror=function(){setStat("Error: Check Web App access is Anyone.",false)};document.body.appendChild(s);
+  var url=api+(api.indexOf("?")>-1?"&":"?")+"t="+Date.now()+qs;
+  fetch(url,{method:"GET",redirect:"follow"})
+    .then(function(r){return r.json();})
+    .then(function(d){onApiResp(d);})
+    .catch(function(){
+      setStat("Network blocked or slow. Please retry.",false);
+    });
 }
 function send(t,cnt,st,cb){
   var nm=el("uname").value.trim(),api=getApi();
@@ -174,3 +196,5 @@ callApi("",false);
 </script>
 </body>
 </html>
+
+  
