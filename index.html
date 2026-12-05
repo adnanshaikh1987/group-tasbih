@@ -6,59 +6,66 @@
 <title>Group Tasbih & Quran</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
-body{margin:0;padding:10px;background:#f4f7f5;color:#1a2e22;display:flex;justify-content:center}
-.card{width:100%;max-width:430px;background:#fff;border-radius:16px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,.08);text-align:center}
+body{margin:0;padding:12px;background:#fafaf9;background-image:radial-gradient(#d1fae5 1px,transparent 1px);background-size:18px 18px;color:#064e3b;display:flex;justify-content:center}
+.card{width:100%;max-width:430px;background:#fff;border-radius:18px;padding:14px;border:1px solid #e7e5e4;box-shadow:0 8px 24px rgba(6,78,59,.1);text-align:center}
+.hdr{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b45309;background:#fef3c7;border:1px solid #fde68a;border-radius:999px;padding:4px 12px;display:inline-block;margin-bottom:10px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
 .st{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:6px 4px}
-.v{font-size:1.05rem;font-weight:800;color:#14532d}.l{font-size:.6rem;font-weight:700;color:#166534;text-transform:uppercase}
-.tabs{display:flex;gap:4px;background:#eef2f0;padding:4px;border-radius:10px;margin-bottom:10px}
-.tab{flex:1;padding:8px 3px;border:0;border-radius:8px;font-weight:600;font-size:.82rem;cursor:pointer;background:0;color:#4b5563}
-.tab.gear{flex:0 0 38px;font-size:.95rem}.tab.on{background:#15803d;color:#fff}
-.hl-box{background:#dcfce7;border:2px solid #16a34a;border-radius:10px;padding:6px 8px;margin-bottom:10px}
-.ar-txt{font-size:1.3rem;font-weight:700;color:#14532d;margin-bottom:2px;direction:rtl;line-height:1.4}
-.hl-sel{width:100%;border:0;background:transparent;color:#14532d;font-weight:800;font-size:1.02rem;text-align:center;outline:none;cursor:pointer}
-.ttl{font-size:1.15rem;font-weight:700;margin-bottom:4px;color:#14532d}
-.sub-info{font-size:.78rem;color:#b45309;font-weight:600;min-height:18px;margin-bottom:6px}
-.tap{width:145px;height:145px;border-radius:50%;border:0;background:#15803d;color:#fff;font-size:2.3rem;font-weight:700;cursor:pointer;box-shadow:0 5px 0 #14532d;margin:4px auto 10px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.tap:active{transform:translateY(3px);box-shadow:0 2px 0 #14532d}.sub{font-size:.7rem;opacity:.9;margin-top:4px}
+.st.gold{background:#fffbeb;border-color:#fcd34d;border-top:2.5px solid #d97706}
+.v{font-size:1.05rem;font-weight:800;color:#064e3b}.st.gold .v{color:#92400e}
+.l{font-size:.58rem;font-weight:700;color:#047857;text-transform:uppercase}.st.gold .l{color:#b45309}
+.tabs{display:flex;gap:4px;background:#f5f5f4;padding:4px;border-radius:12px;margin-bottom:10px}
+.tab{flex:1;padding:8px 3px;border:0;border-radius:9px;font-weight:700;font-size:.82rem;cursor:pointer;background:0;color:#57534e}
+.tab.gear{flex:0 0 38px;font-size:.95rem}.tab.on{background:#064e3b;color:#fef3c7;box-shadow:0 2px 6px rgba(6,78,59,.2)}
+.name-wrap{position:relative;margin-bottom:10px}
+.name-ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:.9rem;opacity:.7;pointer-events:none}
+.name-inp{width:100%;padding:9px 10px 9px 32px;border:1px solid #d6d3d1;border-radius:10px;font-size:.9rem;background:#fafaf9;color:#064e3b;font-weight:600}
+.hl-box{background:linear-gradient(180deg,#ecfdf5,#d1fae5);border:2px solid #d97706;border-radius:12px;padding:7px 8px;margin-bottom:10px}
+.ar-txt{font-size:1.35rem;font-weight:700;color:#064e3b;margin-bottom:2px;direction:rtl;line-height:1.4}
+.hl-sel{width:100%;border:0;background:transparent;color:#064e3b;font-weight:800;font-size:1.02rem;text-align:center;outline:none;cursor:pointer}
+.ttl{font-size:1.15rem;font-weight:800;margin-bottom:4px;color:#064e3b}
+.sub-info{font-size:.78rem;color:#b45309;font-weight:700;min-height:18px;margin-bottom:6px}
+.tap{width:152px;height:152px;border-radius:50%;border:4px solid #fcd34d;background:radial-gradient(circle at 35% 30%,#059669,#064e3b);color:#fff;font-size:2.35rem;font-weight:800;cursor:pointer;box-shadow:0 6px 0 #022c22,0 10px 20px rgba(6,78,59,.25);margin:4px auto 12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tap:active{transform:translateY(4px);box-shadow:0 2px 0 #022c22}.sub{font-size:.68rem;letter-spacing:.08em;color:#fde68a;margin-top:3px;font-weight:700}
 .qr{display:flex;gap:8px;justify-content:center;margin-bottom:10px}
-.qb{padding:6px 15px;border:1px solid #bbf7d0;border-radius:999px;background:#f0fdf4;color:#166534;font-weight:600;cursor:pointer}
+.qb{padding:6px 16px;border:1px solid #fcd34d;border-radius:999px;background:#fffbeb;color:#92400e;font-weight:700;font-size:.84rem;cursor:pointer}
 .row{display:flex;gap:8px;margin-bottom:9px}
-input{width:100%;padding:9px 10px;border:1px solid #d1d5db;border-radius:8px;font-size:.9rem}
-.btn{flex:1;padding:10px;border:0;border-radius:8px;font-weight:600;cursor:pointer;font-size:.86rem}
-.red{background:#fee2e2;color:#991b1b}.teal{background:#0f766e;color:#fff}.amb{background:#d97706;color:#fff}.dred{background:#b91c1c;color:#fff}
+input{width:100%;padding:9px 10px;border:1px solid #d6d3d1;border-radius:8px;font-size:.9rem}
+.btn{flex:1;padding:10px;border:0;border-radius:10px;font-weight:700;cursor:pointer;font-size:.86rem}
+.red{background:#fee2e2;color:#991b1b}.teal{background:#047857;color:#fff}.amb{background:#d97706;color:#fff}.dred{background:#b91c1c;color:#fff}
 .pg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:9px}
-.pb{padding:8px 2px;border:1px solid #d1d5db;border-radius:8px;background:#f9fafb;font-size:.8rem;font-weight:600;cursor:pointer;color:#1f2937}
-.pb.claimed{background:#fef3c7;border-color:#f59e0b;color:#92400e}.pb.done{background:#dcfce7;border-color:#22c55e;color:#166534}
-.pb.on{background:#15803d!important;color:#fff!important;border-color:#14532d!important}
-.legend{display:flex;justify-content:center;gap:12px;font-size:.7rem;color:#4b5563;margin-bottom:9px}
+.pb{padding:8px 2px;border:1px solid #d6d3d1;border-radius:8px;background:#fafaf9;font-size:.8rem;font-weight:700;cursor:pointer;color:#1c1917}
+.pb.claimed{background:#fef3c7;border-color:#f59e0b;color:#92400e}.pb.done{background:#d1fae5;border-color:#10b981;color:#065f46}
+.pb.on{background:#064e3b!important;color:#fef3c7!important;border-color:#d97706!important}
+.legend{display:flex;justify-content:center;gap:12px;font-size:.7rem;color:#57534e;margin-bottom:9px;font-weight:600}
 .dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:middle}
-.logbox{max-height:170px;overflow-y:auto;text-align:left;border:1px solid #e5e7eb;border-radius:10px;padding:6px;margin-bottom:9px;background:#f9fafb}
-.litem{display:flex;justify-content:space-between;padding:6px 8px;border-bottom:1px solid #e5e7eb;font-size:.78rem}
-.litem:last-child{border-bottom:0}.lwho{font-weight:700;color:#14532d}.lval{font-weight:600;color:#0f766e}
-.hr{border:0;border-top:1px solid #e5e7eb;margin:10px 0}
-.note{font-size:.78rem;color:#374151;font-weight:600;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:20px}
-.spin{width:14px;height:14px;border:2.5px solid #bbf7d0;border-top-color:#15803d;border-radius:50%;animation:sp .7s linear infinite;display:none}
+.logbox{max-height:170px;overflow-y:auto;text-align:left;border:1px solid #e7e5e4;border-radius:10px;padding:6px;margin-bottom:9px;background:#fafaf9}
+.litem{display:flex;justify-content:space-between;padding:6px 8px;border-bottom:1px solid #e7e5e4;font-size:.78rem}
+.litem:last-child{border-bottom:0}.lwho{font-weight:700;color:#064e3b}.lval{font-weight:600;color:#b45309}
+.hr{border:0;border-top:1px solid #e7e5e4;margin:10px 0}
+.note{font-size:.78rem;color:#44403c;font-weight:600;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:20px}
+.spin{width:14px;height:14px;border:2.5px solid #fde68a;border-top-color:#d97706;border-radius:50%;animation:sp .7s linear infinite;display:none}
 @keyframes sp{to{transform:rotate(360deg)}}
-.ded{margin-top:10px;padding-top:8px;border-top:1px solid #e5e7eb;font-size:.82rem;font-weight:800;color:#14532d;letter-spacing:.2px}
+.ded{margin-top:10px;padding-top:8px;border-top:1px solid #e7e5e4;font-size:.82rem;font-weight:800;color:#064e3b;letter-spacing:.2px}
 </style>
 </head>
 <body>
 <div class="card">
+  <div class="hdr">Isaale Sawab &bull; Group Tracker</div>
   <div class="g3">
     <div class="st"><div class="v" id="t1">0</div><div class="l">Astaghfirullah</div></div>
     <div class="st"><div class="v" id="t2">0</div><div class="l">Darood</div></div>
     <div class="st"><div class="v" id="t3">0</div><div class="l">Kalma</div></div>
     <div class="st"><div class="v" id="t4">0</div><div class="l">Surah Yasin</div></div>
-    <div class="st"><div class="v" id="t5">0 / 30</div><div class="l">Quran Paras</div></div>
-    <div class="st"><div class="v" id="t6">0</div><div class="l">All Dhikr</div></div>
+    <div class="st gold"><div class="v" id="t5">0 / 30</div><div class="l">Quran Paras</div></div>
+    <div class="st gold"><div class="v" id="t6">0</div><div class="l">All Dhikr</div></div>
   </div>
   <div class="tabs">
     <button class="tab on" id="b1" type="button" onclick="tab(1)">Tasbih</button>
     <button class="tab" id="b2" type="button" onclick="tab(2)">Quran (1–30)</button>
     <button class="tab gear" id="b3" type="button" onclick="tab(3)">&#9881;</button>
   </div>
-  <div id="nrow" class="row"><input id="uname" placeholder="Enter your name" oninput="ls('u',this.value)"></div>
+  <div id="nrow" class="name-wrap"><span class="name-ico">&#128100;</span><input class="name-inp" id="uname" placeholder="Enter your name" oninput="ls('u',this.value)"></div>
   <div id="sec1">
     <div class="hl-box">
       <div class="ar-txt" id="artxt">أَسْتَغْفِرُ اللّٰهَ</div>
@@ -75,24 +82,25 @@ input{width:100%;padding:9px 10px;border:1px solid #d1d5db;border-radius:8px;fon
     <div class="qr"><button class="qb" type="button" onclick="add(33)">+33</button><button class="qb" type="button" onclick="add(100)">+100</button></div>
     <div class="row"><button class="btn red" type="button" onclick="rst()">Reset</button><button class="btn teal" type="button" onclick="sendT()">Send Count</button></div>
   </div>
+
     <div id="sec2" style="display:none">
     <div class="ttl" id="ptitle">Select a Para (1–30)</div>
     <div class="sub-info" id="pwho"></div>
     <div class="pg" id="pgrid"></div>
-    <div class="legend"><span><i class="dot" style="background:#f9fafb;border:1px solid #d1d5db"></i>Free</span><span><i class="dot" style="background:#fef3c7;border:1px solid #f59e0b"></i>Claimed</span><span><i class="dot" style="background:#dcfce7;border:1px solid #22c55e"></i>Completed</span></div>
+    <div class="legend"><span><i class="dot" style="background:#fafaf9;border:1px solid #d6d3d1"></i>Free</span><span><i class="dot" style="background:#fef3c7;border:1px solid #f59e0b"></i>Claimed</span><span><i class="dot" style="background:#d1fae5;border:1px solid #10b981"></i>Completed</span></div>
     <div class="row"><button class="btn amb" type="button" onclick="sendP('Reading (Claimed)')">Claim (Reading)</button><button class="btn teal" type="button" onclick="sendP('Completed')">Completed</button></div>
   </div>
   <div id="sec3" style="display:none">
     <div class="ttl">Who Read What</div>
-    <div class="logbox" id="loglist"><div style="padding:10px;color:#6b7280;font-size:.8rem">No entries yet.</div></div>
+    <div class="logbox" id="loglist"><div style="padding:10px;color:#78716c;font-size:.8rem">No entries yet.</div></div>
     <div class="row"><button class="btn teal" type="button" onclick="callApi('',true)">Refresh Activity</button></div>
     <hr class="hr">
     <div class="row"><input id="furl" placeholder="Override Web App URL (/exec)"></div>
     <div class="row"><button class="btn red" type="button" onclick="clrL()">Default URL</button><button class="btn teal" type="button" onclick="savL()">Save URL</button></div>
     <div class="row"><button class="btn dred" type="button" onclick="resetAll()">Archive & Reset All Counts</button></div>
   </div>
-  <div class="note"><span class="spin" id="spn"></span><span id="msg">Enter your name above, then tap the green circle.</span></div>
-  <div class="ded">Made by Adnan for Isaale Sawab of all Marhoomeen</div>
+  <div class="note"><span class="spin" id="spn"></span><span id="msg">Enter your name above, then tap the emerald bead.</span></div>
+  <div class="ded">Made by Adnan in a fond memory of all marhoomeen</div>
 </div>
 <script>
 var BUILTIN_API="PASTE_YOUR_WEB_APP_URL_HERE";
@@ -115,7 +123,7 @@ function renderGrid(){
   for(var j=1;j<=30;j++){var inf=paraMap[String(j)];g.children[j-1].className="pb"+(inf?(inf.done?" done":" claimed"):"")+(selNum===j?" on":"")}
 }
 function renderLogs(){
-  var box=el("loglist");if(!logs.length){box.innerHTML='<div style="padding:10px;color:#6b7280;font-size:.8rem">No entries yet.</div>';return}
+  var box=el("loglist");if(!logs.length){box.innerHTML='<div style="padding:10px;color:#78716c;font-size:.8rem">No entries yet.</div>';return}
   var h="";for(var i=0;i<logs.length;i++){var r=logs[i],det=r.status==="Tasbih"?(r.topic+" (+"+r.count+")"):(r.topic+" - "+r.status);h+='<div class="litem"><span class="lwho">'+r.who+'</span><span class="lval">'+det+'</span></div>'}
   box.innerHTML=h;
 }
@@ -130,7 +138,7 @@ function chgD(){
 }
 function tab(n){
   for(var i=1;i<=3;i++){el("sec"+i).style.display=i===n?"block":"none";el("b"+i).className=(i===3?"tab gear":"tab")+(i===n?" on":"")}
-  el("nrow").style.display=n===3?"none":"flex";
+  el("nrow").style.display=n===3?"none":"block";
   if(n===3){renderLogs();el("furl").value=getApi()}
 }
 function savL(){ls("f",el("furl").value.trim());callApi("",true);tab(1)}
@@ -166,4 +174,3 @@ callApi("",false);
 </script>
 </body>
 </html>
-
